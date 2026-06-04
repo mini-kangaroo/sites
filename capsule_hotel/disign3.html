@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capsule Hotel — Happy Lounge | კაფსულა-სასტუმრო თბილისის ცენტრში · 24/7</title>
+<meta name="description" content="Capsule Hotel Happy Lounge — კაფსულა-სასტუმრო თბილისის ცენტრში, კოსტავას 63. პირადი pod-კაფსულები, რეგულირებადი RGB განათება, Smart TV, უსაფრთხო ლოკერი, 24/7 წვდომა. ღამე 50₾-დან.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===================================================================
+     Capsule Hotel — ღია/ფუტურისტული პალიტრა (ლოგოს ლურჯ-იისფერი + RGB)
+  =================================================================== */
+  :root{
+    --bg:#F5F7FD; --bg-2:#ECEFF9; --card:#FFFFFF; --card-2:#F7F8FE;
+    --ink:#191A2E; --ink-dim:#6B6F8C; --line:#E5E8F4;
+    --violet:#6A5CFF; --indigo:#5B6CFF; --pink:#FF4D8D; --cyan:#1FB1D6; --lime:#36C08A;
+    --txt:#191A2E; --txt-dim:#6B6F8C;
+    --sans:"Noto Sans Georgian",sans-serif;
+    --disp:"Sora",sans-serif;
+    --grad:linear-gradient(120deg,#7C5CFC,#FF4D8D 50%,#22B8D8);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.intro-lock{overflow:hidden;height:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.65}
+  ::selection{background:var(--violet);color:#fff}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;background-size:200% auto;animation:flow 5s linear infinite}
+  @keyframes flow{to{background-position:200% center}}
+
+  /* ===================================================================
+     INTRO — კაფსულის კარების გახსნა (ფარდა, RGB ნაკერით)
+  =================================================================== */
+  #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;background:radial-gradient(circle at 50% 45%,#23244a,#141531 75%);
+    animation:introHide .01s linear forwards 2.9s}
+  #intro.done{display:none!important}
+  @keyframes introHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+  .curtain{position:absolute;top:-2%;bottom:-2%;width:51%;z-index:2;will-change:transform;
+    background:
+      linear-gradient(90deg,rgba(255,255,255,.05),transparent 30%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 26px),
+      linear-gradient(160deg,#22244c,#1a1b3a 55%,#13142b);
+    box-shadow:inset 0 0 130px rgba(0,0,0,.5)}
+  .curtain.left{left:0;animation:partL 2.9s cubic-bezier(.76,0,.24,1) forwards}
+  .curtain.right{right:0;animation:partR 2.9s cubic-bezier(.76,0,.24,1) forwards}
+  .curtain.left::after,.curtain.right::after{content:"";position:absolute;top:0;bottom:0;width:3px;
+    background:var(--grad);background-size:100% 300%;animation:flowV 3s linear infinite;
+    box-shadow:0 0 26px rgba(124,92,252,.8),0 0 60px rgba(255,77,141,.4)}
+  @keyframes flowV{to{background-position:0 300%}}
+  .curtain.left::after{right:0}.curtain.right::after{left:0}
+  @keyframes partL{0%,50%{transform:translateX(0)}100%{transform:translateX(-101%)}}
+  @keyframes partR{0%,50%{transform:translateX(0)}100%{transform:translateX(101%)}}
+  .intro-card{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:18px;
+    animation:logoReveal 2.9s ease forwards}
+  .intro-logo{width:min(52vw,180px);border-radius:24px;
+    box-shadow:0 0 0 1px rgba(124,92,252,.4),0 30px 80px rgba(0,0,0,.5),0 0 70px rgba(106,92,255,.5)}
+  .intro-tagline{font-family:var(--disp);font-weight:600;font-size:1rem;letter-spacing:.5px;
+    color:#fff;text-align:center}
+  .intro-tagline b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .intro-skip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:6;
+    color:rgba(255,255,255,.5);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;
+    cursor:pointer;animation:skipFade 1s ease 1.3s both}
+  @keyframes skipFade{from{opacity:0}to{opacity:1}}
+  @keyframes logoReveal{
+    0%{opacity:0;transform:scale(.84) translateY(14px);filter:blur(10px)}
+    16%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+    50%{opacity:1;transform:scale(1.02)}
+    64%{opacity:0;transform:scale(1.12);filter:blur(5px)}
+    100%{opacity:0}
+  }
+
+  /* ===================================================================
+     ANIMATED MESH BG (ღია, პასტელ RGB orb-ები)
+  =================================================================== */
+  .mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3}
+  .orb.o1{width:520px;height:520px;background:var(--violet);top:-12%;left:-6%;animation:drift1 22s ease-in-out infinite}
+  .orb.o2{width:440px;height:440px;background:var(--pink);top:28%;right:-10%;animation:drift2 26s ease-in-out infinite}
+  .orb.o3{width:400px;height:400px;background:var(--cyan);bottom:-12%;left:28%;animation:drift3 30s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(80px,60px) scale(1.1)}66%{transform:translate(-40px,30px) scale(.95)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-90px,80px) scale(1.15)}}
+  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-70px) scale(1.08)}}
+  .mesh::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(106,92,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(106,92,255,.05) 1px,transparent 1px);
+    background-size:54px 54px;
+    -webkit-mask:radial-gradient(circle at 50% 30%,#000,transparent 80%);
+    mask:radial-gradient(circle at 50% 30%,#000,transparent 80%)}
+  .wrap{position:relative;z-index:2}
+
+  /* ===================================================================
+     NAV
+  =================================================================== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;
+    align-items:center;padding:1.3rem clamp(1.2rem,5vw,4rem);transition:.4s}
+  nav.scrolled{background:rgba(245,247,253,.78);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);padding-top:.9rem;padding-bottom:.9rem}
+  .logo{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.5px;
+    display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+  .logo img{width:44px;height:44px;border-radius:12px;object-fit:cover;
+    box-shadow:0 6px 18px rgba(106,92,255,.3)}
+  .nav-links{display:flex;gap:2.1rem;align-items:center}
+  .nav-links a{color:var(--ink-dim);text-decoration:none;font-size:.92rem;font-weight:600;transition:.3s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{background:var(--grad);color:#fff!important;padding:.65rem 1.5rem;border-radius:12px;
+    font-weight:700!important;background-size:150%;transition:.4s;box-shadow:0 8px 22px rgba(124,92,252,.3)}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,92,252,.45)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .burger span{width:26px;height:2px;background:var(--ink);border-radius:2px}
+
+  /* ===================================================================
+     HERO
+  =================================================================== */
+  header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:8rem clamp(1.2rem,5vw,4rem) 4rem;position:relative}
+  .pill{display:inline-flex;align-items:center;gap:.6rem;background:rgba(106,92,255,.1);
+    border:1px solid rgba(106,92,255,.28);padding:.5rem 1.1rem;border-radius:30px;
+    font-size:.82rem;font-weight:600;margin-bottom:2rem;color:var(--ink);
+    opacity:0;animation:pop .7s 1.7s forwards;transform:translateY(20px)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);
+    box-shadow:0 0 10px var(--lime);animation:blink 1.6s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-family:var(--disp);font-size:clamp(2.7rem,7.5vw,6rem);font-weight:800;line-height:1;
+    letter-spacing:-2px;margin-bottom:1.8rem;max-width:15ch}
+  h1 .ln{display:block;opacity:0;animation:popUp 1s forwards;transform:translateY(40px)}
+  h1 .ln:nth-child(1){animation-delay:1.85s}
+  h1 .ln:nth-child(2){animation-delay:2s}
+  header>p{font-size:1.18rem;color:var(--ink-dim);max-width:560px;margin:0 auto 2.6rem;
+    opacity:0;animation:pop 1s 2.15s forwards;transform:translateY(20px)}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;
+    animation:pop 1s 2.3s forwards;transform:translateY(20px)}
+  @keyframes pop{to{opacity:1;transform:none}}
+  @keyframes popUp{to{opacity:1;transform:none}}
+  .btn{padding:1rem 2.1rem;font-family:var(--disp);font-weight:700;font-size:.98rem;cursor:pointer;
+    border:none;transition:.4s;text-decoration:none;border-radius:14px;display:inline-flex;align-items:center;gap:.6rem}
+  .btn-grad{background:var(--grad);color:#fff;background-size:150%;box-shadow:0 8px 30px rgba(124,92,252,.32)}
+  .btn-grad:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(255,77,141,.4);background-position:100%}
+  .btn-glass{background:#fff;border:1px solid var(--line);color:var(--ink);box-shadow:0 4px 16px rgba(25,26,46,.06)}
+  .btn-glass:hover{background:var(--card-2);transform:translateY(-3px)}
+
+  .stats{display:flex;justify-content:center;gap:clamp(1.6rem,6vw,4.5rem);margin-top:4rem;flex-wrap:wrap;
+    opacity:0;animation:pop 1s 2.45s forwards;transform:translateY(20px)}
+  .stat{text-align:center}
+  .stat .n{font-family:var(--disp);font-weight:800;font-size:2.3rem;line-height:1}
+  .stat .l{color:var(--ink-dim);font-size:.85rem;margin-top:.3rem}
+
+  /* ===================================================================
+     SECTIONS
+  =================================================================== */
+  section{padding:6rem clamp(1.2rem,5vw,4rem);max-width:1200px;margin:0 auto;position:relative}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 3.5rem}
+  .pill-sm{display:inline-block;background:rgba(106,92,255,.1);border:1px solid rgba(106,92,255,.28);
+    padding:.35rem 1rem;border-radius:30px;font-size:.78rem;font-weight:700;margin-bottom:1.2rem;color:var(--violet)}
+  h2{font-family:var(--disp);font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-1px;
+    line-height:1.1;margin-bottom:1rem}
+  .sec-head p{color:var(--ink-dim);font-size:1.08rem}
+  .reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* capsule type — tilt cards */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem;
+    transition:.5s;position:relative;overflow:hidden;transform-style:preserve-3d;
+    box-shadow:0 10px 30px rgba(25,26,46,.05)}
+  .feat::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1.5px;
+    background:var(--grad);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.5s}
+  .feat:hover::before{opacity:1}
+  .feat:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(124,92,252,.16)}
+  .feat .ico{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:1.7rem;margin-bottom:1.4rem;background:rgba(106,92,255,.12);border:1px solid rgba(106,92,255,.28)}
+  .feat:nth-child(2) .ico{background:rgba(255,77,141,.12);border-color:rgba(255,77,141,.28)}
+  .feat:nth-child(3) .ico{background:rgba(31,177,214,.14);border-color:rgba(31,177,214,.3)}
+  .feat h3{font-family:var(--disp);font-size:1.3rem;font-weight:700;margin-bottom:.55rem;display:flex;
+    align-items:center;justify-content:space-between;gap:.5rem}
+  .feat h3 .tag{font-size:.72rem;font-weight:700;padding:.25rem .7rem;border-radius:20px;
+    background:rgba(106,92,255,.1);color:var(--violet);white-space:nowrap}
+  .feat p{color:var(--ink-dim);font-size:.95rem}
+
+  /* RGB ATMOSPHERE — ინტერაქტიული ვიჯეტი */
+  .rgb-demo{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .pod{--cap-glow:#6A5CFF;position:relative;height:320px;border-radius:28px;overflow:hidden;
+    background:linear-gradient(180deg,#fff,#eceeff);border:1px solid var(--line);
+    box-shadow:0 30px 70px rgba(25,26,46,.12);transition:.5s}
+  .pod-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 32%,var(--cap-glow),transparent 60%);
+    opacity:.5;transition:.6s}
+  .pod-strip{position:absolute;top:16px;left:18px;right:18px;height:7px;border-radius:7px;background:var(--cap-glow);
+    box-shadow:0 0 26px var(--cap-glow);transition:.6s}
+  .pod-strip.s2{top:auto;bottom:88px;left:34px;right:34px;height:4px;opacity:.7}
+  .pod-screen{position:absolute;top:46px;right:26px;width:96px;height:58px;border-radius:9px;background:#0f1120;
+    color:var(--cap-glow);font-family:var(--disp);font-size:.66rem;font-weight:700;display:grid;place-items:center;
+    box-shadow:0 0 22px var(--cap-glow);transition:.6s;border:1px solid rgba(255,255,255,.1)}
+  .pod-bed{position:absolute;left:22px;right:22px;bottom:20px;height:58px;border-radius:16px;
+    background:linear-gradient(180deg,#fff,#f0f1fb);box-shadow:0 8px 22px rgba(25,26,46,.12),inset 0 2px 0 #fff}
+  .pod-bed::before{content:"";position:absolute;left:14px;top:12px;width:42px;height:24px;border-radius:8px;
+    background:#fff;box-shadow:0 3px 8px rgba(25,26,46,.12)}
+  .rgb-controls p{font-weight:600;margin-bottom:1rem}
+  .swatches{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .sw{width:42px;height:42px;border-radius:12px;border:2px solid #fff;cursor:pointer;background:var(--c);
+    box-shadow:0 6px 16px rgba(25,26,46,.16),0 0 0 1px var(--line);transition:.25s}
+  .sw:hover{transform:translateY(-3px) scale(1.06)}
+  .sw.active{box-shadow:0 0 0 3px var(--c),0 8px 20px rgba(25,26,46,.2)}
+  .rgb-pick{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;margin-right:1rem;
+    background:var(--card);border:1px solid var(--line);padding:.5rem .9rem;border-radius:12px;cursor:pointer}
+  .rgb-pick input[type=color]{width:34px;height:34px;border:none;border-radius:8px;background:none;cursor:pointer;padding:0}
+  #rgbAuto{margin-top:1.2rem;padding:.7rem 1.4rem;font-size:.9rem}
+
+  /* big amenities card */
+  .bigcard{background:linear-gradient(135deg,rgba(124,92,252,.1),rgba(255,77,141,.07));
+    border:1px solid rgba(124,92,252,.18);border-radius:32px;padding:clamp(2.5rem,5vw,4rem);
+    display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;overflow:hidden}
+  .bigcard::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(31,177,214,.28),transparent 70%);top:-110px;right:-60px;
+    animation:drift3 14s ease-in-out infinite}
+  .bigcard h2{text-align:left;position:relative;z-index:2}
+  .bigcard>div>p{color:var(--ink-dim);margin-bottom:1.8rem;position:relative;z-index:2}
+  .checklist{list-style:none;position:relative;z-index:2}
+  .checklist li{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;font-weight:500}
+  .checklist li .ck{width:26px;height:26px;border-radius:8px;background:var(--grad);display:flex;
+    align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;color:#fff}
+  .visual-stack{position:relative;height:340px}
+  .float-card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:1.4rem;box-shadow:0 20px 50px rgba(25,26,46,.14)}
+  .float-card.f1{top:0;left:0;width:62%;animation:bob 5s ease-in-out infinite}
+  .float-card.f2{bottom:0;right:0;width:60%;animation:bob 5s ease-in-out infinite 1.2s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .float-card .bar{height:8px;border-radius:4px;background:var(--grad);margin-bottom:.7rem;background-size:200%}
+  .float-card .bar.s{width:50%;opacity:.45}
+  .float-card .big{font-family:var(--disp);font-weight:800;font-size:1.9rem;margin-top:.4rem}
+
+  /* about (capsule photo) */
+  .about-split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .about-img{border-radius:26px;overflow:hidden;border:1px solid var(--line);position:relative;
+    box-shadow:0 30px 70px rgba(25,26,46,.14)}
+  .about-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .about-img .gtag{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+    padding:.45rem 1rem;border-radius:30px;font-size:.8rem;font-weight:700;color:var(--violet)}
+  .about-text h2{text-align:left}
+  .about-text p{color:var(--ink-dim);margin-bottom:1.2rem}
+  .about-meta{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+  .about-meta span{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem}
+  .about-meta b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* quote */
+  .quote{text-align:center;max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+    border-radius:28px;padding:clamp(2.5rem,5vw,4rem);position:relative;overflow:hidden;
+    box-shadow:0 20px 50px rgba(25,26,46,.06)}
+  .quote::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+  .quote .stars{color:#FFB020;letter-spacing:3px;margin-bottom:1rem}
+  .quote blockquote{font-family:var(--disp);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;line-height:1.4;margin-bottom:1.8rem}
+  .quote .author{display:flex;align-items:center;justify-content:center;gap:.9rem}
+  .quote .av{width:50px;height:50px;border-radius:50%;background:var(--grad)}
+  .quote .info{text-align:left}
+  .quote strong{font-family:var(--disp);display:block}
+  .quote small{color:var(--ink-dim)}
+
+  /* booking CTA + contact */
+  .cta{text-align:center;border-radius:36px;padding:clamp(2.6rem,6vw,5rem);position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--violet),var(--pink));margin-bottom:3rem}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 18%,rgba(34,211,238,.4),transparent 50%)}
+  .cta h2{color:#fff;position:relative;z-index:2}
+  .cta p{color:rgba(255,255,255,.92);max-width:520px;margin:1rem auto 2.2rem;position:relative;z-index:2}
+  .cta-actions{position:relative;z-index:2;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;align-items:center}
+  .cta .btn-white{background:#fff;color:var(--violet)}
+  .cta .btn-white:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.25)}
+  .cta .phone{color:#fff;font-family:var(--disp);font-weight:800;font-size:1.4rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
+  .info-list{display:flex;flex-direction:column;gap:1rem}
+  .info-row{display:flex;align-items:center;gap:.9rem;font-weight:500;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem}
+  .info-row a{text-decoration:none}.info-row a:hover{color:var(--violet)}
+  .info-row .ic{width:42px;height:42px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;
+    font-size:1.05rem;background:rgba(106,92,255,.1);color:var(--violet)}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:300px;box-shadow:0 16px 40px rgba(25,26,46,.1)}
+  .map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:4rem clamp(1.2rem,5vw,4rem) 2rem;margin-top:5rem}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto 3rem}
+  .foot .logo{margin-bottom:1rem}
+  .foot p{color:var(--ink-dim);max-width:320px;font-size:.95rem}
+  .foot h5{font-family:var(--disp);font-weight:700;margin-bottom:1.1rem}
+  .foot a{display:block;color:var(--ink-dim);text-decoration:none;margin-bottom:.55rem;transition:.3s}
+  .foot a:hover{color:var(--violet);padding-left:6px}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:2rem;text-align:center;color:var(--ink-dim);
+    font-size:.88rem;max-width:1200px;margin:0 auto}
+
+  @media(max-width:880px){
+    .feats{grid-template-columns:1fr}
+    .rgb-demo,.bigcard,.about-split,.contact-grid{grid-template-columns:1fr;gap:2.4rem}
+    .visual-stack{height:300px}
+    .foot{grid-template-columns:1fr;gap:2rem}
+    .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:78%;background:var(--bg-2);
+      flex-direction:column;justify-content:center;transition:.4s;border-left:1px solid var(--line);
+      z-index:99;padding:2rem;gap:1.8rem}
+    .nav-links.open{right:0}
+    .burger{display:flex;z-index:100}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .pill,header>p,.hero-btns,.stats,h1 .ln{opacity:1;transform:none}
+    #intro{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO: კაფსულის კარები ===== -->
+<div id="intro">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="intro-card">
+    <img class="intro-logo" src="photos/capsule_hotel_logo.jpg" alt="Capsule Hotel — Happy Lounge">
+    <span class="intro-tagline">Capsule stay in the <b>city center</b></span>
+  </div>
+  <span class="intro-skip" id="introSkip">გამოტოვება</span>
+</div>
+
+<div class="mesh">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+</div>
+
+<div class="wrap">
+<nav id="nav">
+  <a class="logo" href="#top"><img src="photos/capsule_hotel_logo.jpg" alt="Capsule Hotel">Capsule Hotel</a>
+  <div class="nav-links" id="navlinks">
+    <a href="#types">კაფსულები</a>
+    <a href="#rgb">RGB განათება</a>
+    <a href="#why">კომფორტი</a>
+    <a href="#reviews">გამოხმაურება</a>
+    <a href="#book" class="nav-cta">დაჯავშნა</a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="top">
+  <span class="pill"><span class="dot"></span>Happy Lounge · თბილისის ცენტრი · 24/7</span>
+  <h1>
+    <span class="ln">შენი კაფსულა</span>
+    <span class="ln grad-text">ქალაქის გულში</span>
+  </h1>
+  <p>პირადი pod-კაფსულა თბილისის ცენტრში — private space, 24/7 access. <b>study · rest · focus.</b> კოსტავას 63.</p>
+  <div class="hero-btns">
+    <a href="#book" class="btn btn-grad">დაჯავშნა →</a>
+    <a href="#types" class="btn btn-glass">კაფსულების ნახვა</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n grad-text">50₾</div><div class="l">ღამე-დან</div></div>
+    <div class="stat"><div class="n grad-text">24/7</div><div class="l">წვდომა</div></div>
+    <div class="stat"><div class="n grad-text">4.2★</div><div class="l">სტუმრების შეფასება</div></div>
+    <div class="stat"><div class="n grad-text">RGB</div><div class="l">განათება</div></div>
+  </div>
+</header>
+
+<!-- ===== CAPSULE TYPES ===== -->
+<section id="types">
+  <div class="sec-head reveal">
+    <span class="pill-sm">Choose your option</span>
+    <h2>აირჩიე შენი <span class="grad-text">კაფსულა</span></h2>
+    <p>იპოვე სტაი, რომელიც იდეალურად გერგება — სამი ტიპის კაფსულა შენი განწყობისთვის</p>
+  </div>
+  <div class="feats">
+    <div class="feat reveal">
+      <div class="ico">🛏️</div>
+      <h3>Minimal <span class="tag">50₾-დან</span></h3>
+      <p>Basic — მარტივი, ჭკვიანი და კომფორტული. ყველაფერი, რაც მშვიდ დასვენებას სჭირდება, ზედმეტის გარეშე.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="ico">📺</div>
+      <h3>Immersive <span class="tag">Smart TV</span></h3>
+      <p>Full — გაუმჯობესებული გამოცდილება ჩაშენებული Smart TV-ით. იდეალური, როცა მეტი კომფორტი გინდა.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="ico">👫</div>
+      <h3>Double <span class="tag">2 პერსონა</span></h3>
+      <p>Double Capsule — შექმნილია ორისთვის, პირადი კომფორტის შენარჩუნებით. იდეალური წყვილებისთვის.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RGB ATMOSPHERE (ინტერაქტიული) ===== -->
+<section id="rgb">
+  <div class="sec-head reveal">
+    <span class="pill-sm">Personalized comfort</span>
+    <h2>შექმენი შენი <span class="grad-text">ატმოსფერო</span></h2>
+    <p>ყველა კაფსულას აქვს რეგულირებადი RGB განათება და ვენტილაცია — აირჩიე ფერი და ცოცხლად დაინახე</p>
+  </div>
+  <div class="rgb-demo reveal">
+    <div class="pod" id="pod">
+      <div class="pod-glow"></div>
+      <div class="pod-strip"></div>
+      <div class="pod-strip s2"></div>
+      <div class="pod-screen">Smart&nbsp;TV</div>
+      <div class="pod-bed"></div>
+    </div>
+    <div class="rgb-controls">
+      <p>აირჩიე განწყობა — შენი კაფსულა, შენი ფერი:</p>
+      <div class="swatches" id="swatches">
+        <button class="sw active" style="--c:#6A5CFF" data-c="#6A5CFF" aria-label="violet"></button>
+        <button class="sw" style="--c:#FF4D8D" data-c="#FF4D8D" aria-label="pink"></button>
+        <button class="sw" style="--c:#1FB1D6" data-c="#1FB1D6" aria-label="cyan"></button>
+        <button class="sw" style="--c:#36C08A" data-c="#36C08A" aria-label="green"></button>
+        <button class="sw" style="--c:#FFB020" data-c="#FFB020" aria-label="amber"></button>
+        <button class="sw" style="--c:#FF5630" data-c="#FF5630" aria-label="red"></button>
+      </div>
+      <label class="rgb-pick">🎨 ნებისმიერი ფერი <input type="color" id="rgbInput" value="#6A5CFF"></label>
+      <button class="btn btn-glass" id="rgbAuto">✨ ავტო-ციკლი</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AMENITIES ===== -->
+<section id="why">
+  <div class="bigcard reveal">
+    <div>
+      <h2>კომფორტი, <span class="grad-text">გააზრებული</span></h2>
+      <p>ყველაფერი, რაც ქალაქის ცენტრში მშვიდ და უსაფრთხო სტაისთვის გჭირდება.</p>
+      <ul class="checklist">
+        <li><span class="ck">✓</span> RGB განათება და რეგულირებადი ვენტილაცია</li>
+        <li><span class="ck">✓</span> უსაფრთხო ლოკერი შენი ნივთებისთვის</li>
+        <li><span class="ck">✓</span> 24/7 წვდომა · კაფსულა იკეტება შიგნიდან</li>
+        <li><span class="ck">✓</span> Co-working სივრცე და სწრაფი Wi-Fi</li>
+        <li><span class="ck">✓</span> ხმის იზოლაცია და კლიმატ-კონტროლი</li>
+        <li><span class="ck">✓</span> საუზმის ოფცია (სეზონის მიხედვით)</li>
+      </ul>
+    </div>
+    <div class="visual-stack">
+      <div class="float-card f1">
+        <div class="bar"></div><div class="bar s"></div>
+        <div class="big grad-text">50₾</div>
+        <small style="color:var(--ink-dim)">ღამე-დან · ცენტრში</small>
+      </div>
+      <div class="float-card f2">
+        <div class="bar"></div><div class="bar s"></div>
+        <div class="big grad-text">4.2★</div>
+        <small style="color:var(--ink-dim)">სტუმრების შეფასება</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="about-split">
+    <div class="about-img reveal">
+      <span class="gtag">✦ RGB ატმოსფერო</span>
+      <img src="photos/about_us.png" alt="Capsule Hotel — კაფსულის ინტერიერი RGB განათებით">
+    </div>
+    <div class="about-text reveal">
+      <span class="pill-sm">About · Happy Lounge</span>
+      <h2>კაფსულა-სასტუმრო <span class="grad-text">ქალაქის გულში</span></h2>
+      <p>Happy Lounge — თანამედროვე კაფსულა-სასტუმრო თბილისის ცენტრში. პირადი, pod-სტილის კაფსულები, აღჭურვილი ყველა საჭირო კომფორტით — დამჯავშნე მარტივად და იგრძენი თავი როგორც სახლში.</p>
+      <p>აქ შეგიძლია <b>study · rest · focus</b> — ისწავლო, დაისვენო ან იმუშაო მშვიდ, პირად სივრცეში. ცენტრალური მდებარეობა კოსტავას 63-ში გაკავშირებს ქალაქის ყველა მნიშვნელოვან წერტილს, ავტობუსის გაჩერება კი პირდაპირ შენობასთანაა.</p>
+      <div class="about-meta">
+        <span>📍 <b>კოსტავას 63</b></span>
+        <span>🕛 ჩექ-აუთი <b>12:00</b></span>
+        <span>💜 <b>private</b> space</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="quote reveal">
+    <div class="stars">★★★★☆</div>
+    <blockquote>„იდეალური ადგილი ცენტრში გასაჩერებლად — სუფთა, მყუდრო და ფუტურისტული კაფსულები. RGB განათებით ჩემს კაფსულას ნამდვილ ატმოსფეროს ვუქმნიდი. აუცილებლად დავბრუნდები!"</blockquote>
+    <div class="author">
+      <div class="av"></div>
+      <div class="info"><strong>ნინო ხ.</strong><small>სტუმარი · 4.2★ საშუალო შეფასება</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING + CONTACT ===== -->
+<section id="book">
+  <div class="cta reveal">
+    <h2>დაჯავშნე შენი კაფსულა</h2>
+    <p>ღამე 50₾-დან, ქალაქის გულში, 24/7 წვდომით. დაგვირეკე ან მოგვწერე Instagram-ზე.</p>
+    <div class="cta-actions">
+      <a href="tel:+995555960581" class="btn btn-white">📞 დარეკვა</a>
+      <a href="https://www.instagram.com/capsule_hotel_tbilisi/" target="_blank" rel="noopener" class="phone">@capsule_hotel_tbilisi →</a>
+    </div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="info-list">
+      <div class="info-row"><span class="ic">📍</span><span>63 მერაბ კოსტავას ქ., თბილისი, 0179</span></div>
+      <div class="info-row"><span class="ic">📞</span><a href="tel:+995555960581">+995 555 96 05 81</a></div>
+      <div class="info-row"><span class="ic">📷</span><a href="https://www.instagram.com/capsule_hotel_tbilisi/" target="_blank" rel="noopener">@capsule_hotel_tbilisi</a></div>
+      <div class="info-row"><span class="ic">🕛</span><span>ჩექ-აუთი 12:00 · 24/7 წვდომა</span></div>
+      <div class="info-row"><span class="ic">💰</span><span>ღამე 50₾-დან · ცენტრალური მდებარეობა</span></div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=63%20Merab%20Kostava%20Street%2C%20Tbilisi&z=16&output=embed"
+        title="Capsule Hotel — რუკა"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot">
+    <div>
+      <a class="logo" href="#top"><img src="photos/capsule_hotel_logo.jpg" alt="Capsule Hotel" style="width:44px;height:44px;border-radius:12px;object-fit:cover">Capsule Hotel</a>
+      <p>Happy Lounge — კაფსულა-სასტუმრო თბილისის ცენტრში. private space · 24/7 access · study · rest · focus.</p>
+    </div>
+    <div>
+      <h5>კაფსულები</h5>
+      <a href="#types">Minimal</a><a href="#types">Immersive</a><a href="#types">Double</a><a href="#rgb">RGB განათება</a>
+    </div>
+    <div>
+      <h5>კონტაქტი</h5>
+      <a href="tel:+995555960581">+995 555 96 05 81</a>
+      <a href="https://www.instagram.com/capsule_hotel_tbilisi/" target="_blank" rel="noopener">@capsule_hotel_tbilisi</a>
+      <a href="#book">კოსტავას 63, თბილისი</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 Capsule Hotel · Happy Lounge — capsule stay in the city center · study · rest · focus</div>
+</footer>
+</div>
+
+<script>
+  /* ===== INTRO ===== */
+  (function(){
+    const intro=document.getElementById('intro');
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function endIntro(){
+      if(!intro||intro.classList.contains('done'))return;
+      intro.classList.add('done');
+      document.documentElement.classList.remove('intro-lock');
+    }
+    if(reduce){endIntro();return;}
+    document.documentElement.classList.add('intro-lock');
+    setTimeout(endIntro,2950);
+    document.getElementById('introSkip').addEventListener('click',endIntro);
+    intro.addEventListener('click',endIntro);
+  })();
+
+  /* ===== NAV + BURGER ===== */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  /* ===== REVEAL ===== */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*.1)+'s';io.observe(el)});
+
+  /* ===== 3D TILT ბარათებზე ===== */
+  document.querySelectorAll('.feat').forEach(c=>{
+    c.addEventListener('mousemove',e=>{
+      if(innerWidth<880)return;
+      const r=c.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      c.style.transform=`translateY(-8px) rotateX(${-py*8}deg) rotateY(${px*8}deg)`;
+    });
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+
+  /* ===== ANIMATED COUNTERS ===== */
+  const co=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; co.unobserve(e.target);
+    const el=e.target, txt=el.textContent, m=txt.match(/[\d.]+/);
+    if(!m)return; const end=parseFloat(m[0]), suf=txt.replace(m[0],''); let t=0;
+    const step=()=>{t+=end/40; if(t<end){el.textContent=(end%1?t.toFixed(1):Math.floor(t))+suf;requestAnimationFrame(step)}else el.textContent=txt};
+    step();
+  }),{threshold:.5});
+  document.querySelectorAll('.stat .n').forEach(c=>co.observe(c));
+
+  /* ===== RGB ATMOSPHERE — ინტერაქტიული განათება ===== */
+  (function(){
+    const pod=document.getElementById('pod');
+    const swatches=document.getElementById('swatches');
+    const input=document.getElementById('rgbInput');
+    const auto=document.getElementById('rgbAuto');
+    let autoTimer=null, hue=255;
+    function setGlow(c){ pod.style.setProperty('--cap-glow',c); }
+    swatches.addEventListener('click',e=>{
+      const b=e.target.closest('.sw'); if(!b)return;
+      stopAuto();
+      swatches.querySelectorAll('.sw').forEach(s=>s.classList.remove('active'));
+      b.classList.add('active');
+      const c=b.getAttribute('data-c'); setGlow(c); if(input)input.value=c;
+    });
+    if(input)input.addEventListener('input',()=>{ stopAuto(); swatches.querySelectorAll('.sw').forEach(s=>s.classList.remove('active')); setGlow(input.value); });
+    function hsl(h){return 'hsl('+h+',85%,62%)';}
+    function startAuto(){
+      auto.textContent='⏸ გაჩერება';
+      autoTimer=setInterval(()=>{ hue=(hue+4)%360; setGlow(hsl(hue)); },80);
+    }
+    function stopAuto(){ if(autoTimer){clearInterval(autoTimer);autoTimer=null;auto.textContent='✨ ავტო-ციკლი';} }
+    auto.addEventListener('click',()=> autoTimer? stopAuto(): startAuto());
+  })();
+</script>
+</body>
+</html>

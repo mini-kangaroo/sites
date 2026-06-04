@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>სახლი ვერაზე — Vera House | Georgian Cuisine at its Best · თბილისი</title>
+<meta name="description" content="სახლი ვერაზე (Vera House) — ადგილი, სადაც ნამდვილი ქართული გემოები სახლობენ. ტრადიციული ქართული სამზარეულო ძველი თბილისის ისტორიულ შენობაში, კოსტავას 25, ვერის უბანი.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================================================================
+     Vera House — ფერთა პალიტრა (ლოგოს ტერაკოტა + ღამის ფასადის ამბერი)
+  =================================================================== */
+  :root{
+    --ink:#221C18;          /* თბილი თითქმის-შავი — მუქი სექციები */
+    --ink-2:#2E251E;        /* ოდნავ ღია */
+    --terra:#C24E30;        /* ლოგოს ტერაკოტა-წითელი — მთავარი აქცენტი */
+    --terra-2:#D86A45;      /* ღია ტერაკოტა — hover */
+    --amber:#E8A24A;        /* ღამის ფასადის თბილი შუქი */
+    --brass:#C2A24B;        /* ბრინჯაოს ოქრო — დიდებულება/ჩარჩოები */
+    --brass-2:#DCC074;      /* ღია ოქრო */
+    --cream:#F8F2E6;        /* პერგამენტი — ფონი */
+    --cream-2:#F0E7D4;      /* ღია პერგამენტი */
+    --text-soft:#6A5E50;    /* თბილი ნაცრისფერ-ყავისფერი */
+
+    --serif:"Noto Serif Georgian",Georgia,serif;
+    --sans:"Noto Sans Georgian",sans-serif;
+    --disp:"Playfair Display",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.intro-lock{overflow:hidden;height:100%}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x:hidden;
+    line-height:1.6;
+    background-image:radial-gradient(rgba(194,78,48,.045) 1px,transparent 1px);
+    background-size:7px 7px}
+  ::selection{background:var(--terra);color:#fff}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ===================================================================
+     INTRO — ფარდის გრანდიოზული გახსნა (ოქროს ჩარჩო + ლოგო + ტეგლაინი)
+  =================================================================== */
+  #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;background:radial-gradient(circle at 50% 45%,#2A211B,#1a1410 75%);
+    animation:introHide .01s linear forwards 3s}
+  #intro.done{display:none!important}
+  @keyframes introHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+  /* ფარდის ორი ნახევარი — მუქი ხავერდი ოქროს ნაკერით */
+  .curtain{position:absolute;top:-2%;bottom:-2%;width:51%;z-index:2;will-change:transform;
+    background:
+      repeating-linear-gradient(90deg,rgba(0,0,0,.26) 0 16px,rgba(255,255,255,.035) 16px 34px),
+      linear-gradient(180deg,#1d1611,#221C18 48%,#140f0b);
+    box-shadow:inset 0 0 130px rgba(0,0,0,.6)}
+  .curtain.left{left:0;animation:partL 3s cubic-bezier(.76,0,.24,1) forwards}
+  .curtain.right{right:0;animation:partR 3s cubic-bezier(.76,0,.24,1) forwards}
+  .curtain.left::after,.curtain.right::after{content:"";position:absolute;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--brass-2),var(--brass));
+    box-shadow:0 0 24px var(--brass),0 0 60px rgba(194,162,75,.5)}
+  .curtain.left::after{right:0}
+  .curtain.right::after{left:0}
+  @keyframes partL{0%,52%{transform:translateX(0)}100%{transform:translateX(-101%)}}
+  @keyframes partR{0%,52%{transform:translateX(0)}100%{transform:translateX(101%)}}
+
+  /* ცენტრალური კარტი — ოქროს ორნამენტული ჩარჩო + ლოგო + ტეგლაინი */
+  .intro-card{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;
+    gap:20px;padding:38px 46px;animation:logoReveal 3s ease forwards}
+  .intro-card::before{content:"";position:absolute;inset:0;border:1px solid rgba(220,192,116,.55);
+    border-radius:4px}
+  .intro-card::after{content:"";position:absolute;inset:9px;border:1px solid rgba(220,192,116,.28);
+    border-radius:2px}
+  .intro-card .corner{position:absolute;width:16px;height:16px;border:2px solid var(--brass-2);z-index:2}
+  .intro-card .corner.tl{top:-2px;left:-2px;border-right:0;border-bottom:0}
+  .intro-card .corner.tr{top:-2px;right:-2px;border-left:0;border-bottom:0}
+  .intro-card .corner.bl{bottom:-2px;left:-2px;border-right:0;border-top:0}
+  .intro-card .corner.br{bottom:-2px;right:-2px;border-left:0;border-top:0}
+  .intro-logo{position:relative;z-index:5;width:min(56vw,250px);border-radius:8px;background:#fff;
+    padding:18px 22px;box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px rgba(232,162,74,.28)}
+  .intro-tagline{position:relative;z-index:5;font-family:var(--disp);font-style:italic;
+    font-size:1.05rem;color:var(--brass-2);letter-spacing:1px;text-align:center}
+  .intro-skip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:6;
+    color:rgba(248,242,230,.55);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;
+    cursor:pointer;animation:skipFade 1s ease 1.3s both}
+  @keyframes skipFade{from{opacity:0}to{opacity:1}}
+  @keyframes logoReveal{
+    0%{opacity:0;transform:scale(.86) translateY(14px);filter:blur(10px)}
+    15%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+    50%{opacity:1;transform:scale(1.012)}
+    66%{opacity:0;transform:scale(1.1);filter:blur(5px)}
+    100%{opacity:0}
+  }
+
+  /* ===================================================================
+     NAV
+  =================================================================== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;
+    align-items:center;padding:1.25rem clamp(1.1rem,5vw,4rem);transition:.4s}
+  nav.scrolled{background:rgba(34,28,24,.86);backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(194,162,75,.22),0 10px 30px rgba(0,0,0,.25);
+    padding-top:.8rem;padding-bottom:.8rem}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+  .brand-logo{height:54px;width:auto;max-width:178px;object-fit:contain;background:#fff;border-radius:9px;padding:4px 8px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+  @media(max-width:560px){.brand-logo{height:46px}}
+  .brand .word{font-family:var(--serif);font-weight:700;font-size:1.32rem;letter-spacing:.3px;
+    color:#fff;line-height:1}
+  nav:not(.scrolled) .brand .word{text-shadow:0 2px 14px rgba(0,0,0,.5)}
+
+  .nav-links{display:flex;gap:2rem;align-items:center}
+  .nav-links a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500;
+    position:relative;transition:.3s;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-5px;width:0;
+    height:2px;background:var(--brass-2);transition:.3s}
+  .nav-links a:not(.nav-cta):hover{color:var(--brass-2)}
+  .nav-links a:not(.nav-cta):hover::after{width:100%}
+  .nav-cta{background:var(--terra);color:#fff!important;padding:.62rem 1.5rem;
+    border-radius:30px;font-weight:700!important;text-shadow:none!important;
+    box-shadow:0 8px 22px rgba(194,78,48,.35)}
+  .nav-cta:hover{background:var(--terra-2);transform:translateY(-2px)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+  .burger span{width:26px;height:2px;background:#fff;transition:.3s}
+
+  /* ===================================================================
+     HERO — ღამის ფასადი + ცეცხლის ნაპერწკლები + ოქროს ჩარჩო
+  =================================================================== */
+  header{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+    position:relative;overflow:hidden;padding:8rem clamp(1.1rem,5vw,4rem) 6rem;color:#fff}
+  .hero-bg{position:absolute;inset:0;z-index:0;
+    background:url('photos/background.jpg') center/cover no-repeat;
+    animation:kenburns 26s ease-in-out infinite alternate}
+  @keyframes kenburns{0%{transform:scale(1.07)}100%{transform:scale(1.15) translate(-1.2%,1%)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 46%,rgba(20,14,10,.18),rgba(16,11,8,.72) 80%),
+      linear-gradient(180deg,rgba(18,12,9,.7) 0%,rgba(18,12,9,.34) 34%,
+        rgba(18,12,9,.5) 68%,rgba(14,10,7,.94) 100%)}
+
+  /* ცეცხლის ნაპერწკლები (ამბერი, ზემოთ მიცურავს) */
+  .embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .ember{position:absolute;bottom:-24px;width:7px;height:7px;border-radius:50%;opacity:0;
+    background:radial-gradient(circle,var(--amber),rgba(232,162,74,0) 70%);
+    animation:emberRise linear infinite}
+  .ember:nth-child(1){left:10%;animation-duration:11s;animation-delay:0s}
+  .ember:nth-child(2){left:22%;width:5px;animation-duration:14s;animation-delay:2s}
+  .ember:nth-child(3){left:36%;animation-duration:12s;animation-delay:5s}
+  .ember:nth-child(4){left:52%;width:9px;animation-duration:16s;animation-delay:1s}
+  .ember:nth-child(5){left:66%;width:5px;animation-duration:13s;animation-delay:7s}
+  .ember:nth-child(6){left:78%;animation-duration:15s;animation-delay:3.5s}
+  .ember:nth-child(7){left:90%;width:6px;animation-duration:12.5s;animation-delay:6s}
+  @keyframes emberRise{
+    0%{opacity:0;transform:translateY(0) translateX(0) scale(.6)}
+    12%{opacity:.9}
+    50%{transform:translateY(-48vh) translateX(24px) scale(1)}
+    82%{opacity:.6}
+    100%{opacity:0;transform:translateY(-96vh) translateX(-14px) scale(.7)}
+  }
+
+  /* ოქროს ჰეარლაინ-ჩარჩო ჰერო-ს ირგვლივ */
+  .hero-frame{position:absolute;inset:clamp(14px,3.5vw,40px);border:1px solid rgba(194,162,75,.32);
+    z-index:2;pointer-events:none;opacity:0;animation:rise 1.2s 2.7s forwards}
+  .hero-frame i{position:absolute;width:16px;height:16px;border:2px solid var(--brass-2)}
+  .hero-frame i.tl{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .hero-frame i.tr{top:-1px;right:-1px;border-left:0;border-bottom:0}
+  .hero-frame i.bl{bottom:-1px;left:-1px;border-right:0;border-top:0}
+  .hero-frame i.br{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+  .hero-inner{position:relative;z-index:3;max-width:880px}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;font-weight:700;
+    letter-spacing:2.5px;text-transform:uppercase;color:var(--brass-2);margin-bottom:1.5rem}
+  .eyebrow::before,.hero-inner .eyebrow::after{content:"";width:34px;height:1px;background:var(--brass)}
+  h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.6rem);line-height:1.04;font-weight:800;
+    letter-spacing:-1.4px;margin-bottom:1.4rem;text-shadow:0 6px 44px rgba(0,0,0,.5)}
+  h1 .em{font-family:var(--disp);font-style:italic;color:var(--amber);font-weight:600}
+  h1 span{display:block;opacity:0;transform:translateY(28px);animation:rise .9s forwards}
+  h1 span:nth-child(1){animation-delay:1.9s}
+  h1 span:nth-child(2){animation-delay:2.05s}
+  .hero-inner p{font-size:1.18rem;color:rgba(248,242,230,.94);max-width:640px;margin:0 auto 2.3rem;
+    opacity:0;transform:translateY(28px);animation:rise .9s 2.25s forwards;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+    opacity:0;transform:translateY(28px);animation:rise .9s 2.4s forwards}
+  .btn{padding:.95rem 2rem;border-radius:34px;font-family:var(--sans);font-weight:600;
+    font-size:1rem;cursor:pointer;border:none;transition:.35s;text-decoration:none;
+    display:inline-flex;align-items:center;gap:.55rem}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-2);transform:translateY(-3px);
+    box-shadow:0 14px 34px rgba(194,78,48,.45)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(248,242,230,.5);
+    backdrop-filter:blur(4px)}
+  .btn-ghost:hover{background:#fff;color:var(--ink);transform:translateY(-3px)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .hero-inner .eyebrow{opacity:0;transform:translateY(20px);animation:rise .8s 1.75s forwards}
+
+  .hero-meta{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:center;margin-top:2.4rem;
+    opacity:0;transform:translateY(28px);animation:rise .9s 2.55s forwards}
+  .hero-meta span{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;
+    color:rgba(248,242,230,.92);font-weight:500}
+  .hero-meta b{color:var(--brass-2);font-weight:700}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+    width:26px;height:42px;border:2px solid rgba(248,242,230,.5);border-radius:14px;
+    display:flex;justify-content:center;padding-top:7px;animation:rise 1s 2.9s both}
+  .scroll-hint::before{content:"";width:4px;height:8px;border-radius:3px;background:var(--brass-2);
+    animation:scrolldot 1.8s ease-in-out infinite}
+  @keyframes scrolldot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+  /* ===================================================================
+     TICKER
+  =================================================================== */
+  .ticker{background:var(--ink);color:var(--cream);padding:1rem 0;overflow:hidden;
+    white-space:nowrap;transform:rotate(-1.4deg);margin:-1.4rem 0 0;width:112%;margin-left:-6%;
+    box-shadow:0 14px 40px rgba(34,28,24,.3);position:relative;z-index:5}
+  .ticker-track{display:inline-flex;gap:3rem;animation:scroll 30s linear infinite;
+    font-family:var(--disp);font-style:italic;font-size:1.35rem}
+  .ticker-track span{display:inline-flex;align-items:center;gap:3rem;color:var(--cream)}
+  .ticker-track span::after{content:"❖";color:var(--brass-2);font-style:normal;font-size:.9em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===================================================================
+     რკინის ორნამენტული გამყოფი (ვერის მოაჯირის მოტივი)
+  =================================================================== */
+  .iron-divider{display:flex;justify-content:center;align-items:center;padding:2.6rem 1rem 0;
+    color:var(--brass)}
+  .iron-divider svg{width:min(560px,86%);height:auto;opacity:.9}
+
+  /* ===================================================================
+     SECTIONS — საერთო
+  =================================================================== */
+  section{padding:5.5rem clamp(1.1rem,5vw,4rem);max-width:1200px;margin:0 auto;position:relative}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 3.2rem}
+  .sec-head .eyebrow{justify-content:center;color:var(--terra)}
+  .sec-head .eyebrow::before,.sec-head .eyebrow::after{content:"";width:34px;height:1px;background:var(--terra)}
+  h2{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;
+    letter-spacing:-1px;line-height:1.12;margin-bottom:.9rem;color:var(--ink)}
+  h2 .em{font-family:var(--disp);font-style:italic;color:var(--terra);font-weight:600}
+  .sec-head p{color:var(--text-soft);font-size:1.08rem}
+  .reveal{opacity:0;transform:translateY(38px);transition:.8s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===================================================================
+     STATEMENT — გრანდიოზული ბანერი
+  =================================================================== */
+  .statement{max-width:none;margin:0;text-align:center;padding:4.5rem clamp(1.1rem,5vw,4rem);
+    background:radial-gradient(circle at 50% 0,rgba(232,162,74,.12),transparent 60%),var(--cream-2)}
+  .statement .kicker{font-family:var(--disp);font-style:italic;font-size:1.15rem;color:var(--terra);
+    letter-spacing:1px;margin-bottom:.6rem}
+  .statement h2{font-size:clamp(2.1rem,5vw,3.6rem);max-width:900px;margin:0 auto}
+  .statement .orn{color:var(--brass);display:flex;justify-content:center;margin:1.4rem 0 .2rem}
+  .statement .orn svg{width:min(360px,70%)}
+
+  /* ===================================================================
+     HIGHLIGHTS — ბარათები
+  =================================================================== */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem}
+  .card{background:#fff;border:1px solid rgba(194,78,48,.14);border-radius:24px;padding:2rem;
+    transition:.4s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--terra),var(--brass));transform:scaleX(0);
+    transform-origin:left;transition:.4s}
+  .card:hover{transform:translateY(-9px);box-shadow:0 24px 50px rgba(34,28,24,.16);
+    border-color:transparent}
+  .card:hover::before{transform:scaleX(1)}
+  .card-ico{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;
+    justify-content:center;margin-bottom:1.3rem;font-size:1.7rem;
+    background:linear-gradient(135deg,var(--cream),var(--cream-2));
+    box-shadow:inset 0 0 0 1px rgba(194,78,48,.2)}
+  .card h3{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin-bottom:.55rem}
+  .card p{color:var(--text-soft);font-size:.96rem}
+
+  /* ===================================================================
+     ABOUT — მუქი სექცია + ქართული კერძის ფოტო (drop-cap)
+  =================================================================== */
+  .about{background:
+    radial-gradient(circle at 84% 6%,rgba(194,78,48,.32),transparent 52%),
+    linear-gradient(160deg,var(--ink),var(--ink-2));
+    color:var(--cream);max-width:none;margin:0;overflow:hidden}
+  .about-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;
+    gap:3.4rem;align-items:center;position:relative;z-index:2}
+  .about-img{position:relative;border-radius:26px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(194,162,75,.28)}
+  .about-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+  .about-img .tag{position:absolute;top:18px;left:18px;background:rgba(34,28,24,.82);
+    backdrop-filter:blur(6px);padding:.5rem 1rem;border-radius:30px;font-size:.82rem;font-weight:600;
+    color:var(--brass-2);border:1px solid rgba(194,162,75,.32)}
+  .about h2{color:var(--cream)}
+  .about .eyebrow{color:var(--brass-2)}
+  .about .eyebrow::before{background:var(--brass)}
+  .about-text p{color:rgba(248,242,230,.86);font-size:1.05rem;margin-bottom:1.1rem}
+  .about-text p.lead{font-size:1.2rem;color:#fff;font-weight:500}
+  .about-text p.lead::first-letter{font-family:var(--disp);font-size:3.4rem;line-height:.8;
+    float:left;padding:.12rem .55rem 0 0;color:var(--brass-2);font-weight:700}
+  .about-info{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.6rem;
+    border-top:1px solid rgba(248,242,230,.16)}
+  .about-info span{display:inline-flex;align-items:center;gap:.55rem;font-size:.98rem}
+  .about-info b{color:var(--brass-2)}
+  .about-glow{position:absolute;width:520px;height:520px;border-radius:50%;z-index:0;
+    background:radial-gradient(circle,rgba(232,162,74,.16),transparent 70%);
+    bottom:-200px;left:-160px;animation:breathe 9s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+
+  /* ===================================================================
+     MENU — ფოტო-გალერეა (flex-wrap პლეისჰოლდერები)
+  =================================================================== */
+  .menu-sec{background:
+    radial-gradient(circle at 12% 0,rgba(194,162,75,.12),transparent 42%),
+    var(--cream-2)}
+  .menu-grid{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center}
+  .ph-card{flex:1 1 calc(25% - 1.4rem);min-width:230px;max-width:320px;
+    background:linear-gradient(160deg,#fff,var(--cream));
+    border:2px dashed rgba(194,78,48,.42);border-radius:22px;overflow:hidden;
+    transition:.4s;position:relative}
+  .ph-card:hover{transform:translateY(-8px);border-color:var(--terra);border-style:solid;
+    box-shadow:0 22px 46px rgba(34,28,24,.16)}
+  .ph-thumb{height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.5rem;background:
+      radial-gradient(circle at 50% 38%,rgba(194,78,48,.12),transparent 60%),
+      repeating-linear-gradient(45deg,rgba(194,162,75,.08) 0 12px,transparent 12px 24px)}
+  .ph-thumb .ico{font-size:2.2rem;filter:saturate(1.1)}
+  .ph-thumb .lens{font-size:1.1rem;opacity:.5}
+  .ph-body{padding:1rem 1.1rem 1.2rem;text-align:center}
+  .ph-body .ph-cap{font-family:var(--serif);font-weight:700;font-size:1.02rem;color:var(--ink);
+    margin-bottom:.2rem}
+  .ph-body small{color:var(--text-soft);font-size:.85rem}
+  .menu-note{text-align:center;margin-top:2.4rem;color:var(--text-soft);font-size:1rem}
+  .menu-note a{color:var(--terra);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--terra)}
+
+  /* ===================================================================
+     REVIEWS
+  =================================================================== */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem}
+  .quote{background:#fff;border:1px solid rgba(194,78,48,.12);border-radius:24px;padding:2rem;
+    position:relative;transition:.4s}
+  .quote:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(34,28,24,.13)}
+  .quote .qm{font-family:var(--disp);font-size:3.4rem;line-height:.6;color:var(--terra);
+    margin-bottom:.6rem;opacity:.45}
+  .quote blockquote{font-size:1.02rem;color:var(--ink);margin-bottom:1.4rem}
+  .quote .stars-row{color:var(--brass);letter-spacing:2px;margin-bottom:.8rem;font-size:.9rem}
+  .qa{display:flex;align-items:center;gap:.8rem}
+  .qa .av{width:46px;height:46px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--terra),var(--brass))}
+  .qa strong{display:block;font-family:var(--serif);font-size:1rem}
+  .qa small{color:var(--text-soft);font-size:.85rem}
+
+  /* ===================================================================
+     CTA-ბანერი — დაჯავშნა (გრანდიოზული)
+  =================================================================== */
+  .cta-band{max-width:none;margin:0;text-align:center;position:relative;overflow:hidden;
+    padding:5rem clamp(1.1rem,5vw,4rem);
+    background:linear-gradient(160deg,var(--terra),#a13d24 60%,var(--ink))}
+  .cta-band::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 70% 20%,rgba(232,162,74,.35),transparent 55%)}
+  .cta-band .in{position:relative;z-index:2;max-width:680px;margin:0 auto;color:#fff}
+  .cta-band h2{color:#fff;margin-bottom:.7rem}
+  .cta-band p{color:rgba(255,255,255,.9);font-size:1.1rem;margin-bottom:2rem}
+  .cta-band .btn-light{background:#fff;color:var(--terra)}
+  .cta-band .btn-light:hover{background:var(--cream);transform:translateY(-3px);
+    box-shadow:0 16px 36px rgba(0,0,0,.28)}
+  .cta-phone{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;
+    font-family:var(--disp);font-size:1.5rem;color:var(--brass-2);text-decoration:none}
+  .cta-phone:hover{color:#fff}
+
+  /* ===================================================================
+     CONTACT
+  =================================================================== */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:2.6rem;align-items:stretch}
+  .info-list{display:flex;flex-direction:column;gap:1.1rem;margin:1.6rem 0 1.6rem}
+  .info-row{display:flex;align-items:center;gap:.9rem;font-size:1rem}
+  .info-row a{text-decoration:none}
+  .info-row a:hover{color:var(--terra)}
+  .info-row .ic{width:46px;height:46px;border-radius:14px;flex-shrink:0;display:flex;
+    align-items:center;justify-content:center;font-size:1.15rem;
+    background:linear-gradient(135deg,var(--cream),var(--cream-2));color:var(--terra);
+    box-shadow:inset 0 0 0 1px rgba(194,78,48,.2)}
+  form{display:flex;flex-direction:column;gap:.9rem}
+  .field{display:flex;flex-direction:column;gap:.35rem}
+  .field label{font-size:.85rem;font-weight:600;color:var(--text-soft)}
+  .field input,.field textarea{font-family:var(--sans);font-size:1rem;padding:.85rem 1rem;
+    border:1.5px solid rgba(194,78,48,.2);border-radius:14px;background:#fff;color:var(--ink);
+    transition:.25s;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--terra);
+    box-shadow:0 0 0 4px rgba(194,78,48,.14)}
+  .map{border-radius:24px;overflow:hidden;min-height:400px;border:1px solid rgba(194,78,48,.14);
+    box-shadow:0 18px 40px rgba(34,28,24,.14)}
+  .map iframe{width:100%;height:100%;min-height:400px;border:0;display:block;filter:saturate(1.05)}
+
+  /* ===================================================================
+     FOOTER
+  =================================================================== */
+  footer{background:var(--ink);color:var(--cream);padding:3.5rem clamp(1.1rem,5vw,4rem) 2rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.4rem;max-width:1200px;
+    margin:0 auto 2rem}
+  .foot-logo{background:#fff;border-radius:14px;padding:14px;max-width:160px;margin-bottom:1rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  .foot-grid > div > p{color:rgba(248,242,230,.66);font-size:.95rem;max-width:330px}
+  .foot-col h5{font-family:var(--serif);font-size:1.05rem;margin-bottom:.9rem;color:var(--brass-2)}
+  .foot-col a{display:block;color:rgba(248,242,230,.72);text-decoration:none;font-size:.93rem;
+    margin-bottom:.5rem;transition:.25s}
+  .foot-col a:hover{color:#fff;padding-left:4px}
+  .socials{display:flex;gap:.7rem;margin-top:1.2rem}
+  .socials a{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;
+    justify-content:center;background:rgba(248,242,230,.08);border:1px solid rgba(248,242,230,.16);
+    transition:.3s}
+  .socials a:hover{background:var(--brass);border-color:var(--brass);transform:translateY(-3px)}
+  .socials svg{width:20px;height:20px;fill:var(--cream)}
+  .socials a:hover svg{fill:var(--ink)}
+  .foot-bottom{text-align:center;border-top:1px solid rgba(248,242,230,.14);padding-top:1.6rem;
+    color:rgba(248,242,230,.55);font-size:.86rem;max-width:1200px;margin:0 auto}
+  .foot-bottom .heart{color:var(--terra-2)}
+
+  /* ===================================================================
+     RESPONSIVE
+  =================================================================== */
+  @media (max-width:980px){
+    .about-wrap,.contact-wrap{grid-template-columns:1fr;gap:2.4rem}
+    .about-img{order:-1;max-width:420px;margin:0 auto}
+    .ph-card{flex:1 1 calc(33.333% - 1.4rem)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);flex-direction:column;
+      justify-content:center;background:rgba(34,28,24,.97);backdrop-filter:blur(10px);
+      box-shadow:-10px 0 40px rgba(0,0,0,.4);transform:translateX(100%);transition:.4s;gap:1.6rem;padding:2rem}
+    .nav-links.open{transform:none}
+    .burger{display:flex;z-index:101}
+  }
+  @media (max-width:620px){
+    .ph-card{flex:1 1 calc(50% - 1.4rem);min-width:0}
+    .foot-grid{grid-template-columns:1fr}
+    .ticker-track{font-size:1.1rem}
+    .hero-meta{gap:1rem}
+    .intro-logo{width:74vw}
+    .hero-frame{inset:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    h1 span,.hero-inner p,.hero-btns,.hero-meta,.hero-inner .eyebrow,.hero-frame{opacity:1;transform:none}
+    #intro{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO: ფარდის გრანდიოზული გახსნა ===== -->
+<div id="intro">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="intro-card">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <img class="intro-logo" src="photos/vera_house_logo.jpg" alt="სახლი ვერაზე — Vera House">
+    <span class="intro-tagline">ნამდვილი ქართული გემოები</span>
+  </div>
+  <span class="intro-skip" id="introSkip">გამოტოვება</span>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <a href="#" class="brand" aria-label="სახლი ვერაზე — Vera House">
+    <img class="brand-logo" src="photos/vera_house_logo.jpg" alt="სახლი ვერაზე — Vera House">
+  </a>
+  <div class="nav-links" id="navlinks">
+    <a href="#menu">მენიუ</a>
+    <a href="#about">ჩვენ შესახებ</a>
+    <a href="#reviews">შეფასებები</a>
+    <a href="#contact" class="nav-cta">დაჯავშნა</a>
+  </div>
+  <button class="burger" id="burger" aria-label="მენიუ"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header>
+  <div class="hero-bg"></div>
+  <div class="embers">
+    <span class="ember"></span><span class="ember"></span><span class="ember"></span>
+    <span class="ember"></span><span class="ember"></span><span class="ember"></span><span class="ember"></span>
+  </div>
+  <div class="hero-frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Georgian Cuisine at its Best · ვერის უბანი</span>
+    <h1>
+      <span>სახლი, სადაც გემო</span>
+      <span><i class="em">სახლობს</i></span>
+    </h1>
+    <p>სახლი ვერაზე — ძველი თბილისის ისტორიულ შენობაში, კოსტავას 25-ში, სადაც ნამდვილი ქართული გემოები სახლობენ. თბილი მასპინძლობა, ნამდვილი სუფრა და მყუდრო სახლის სითბო.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">მაგიდის დაჯავშნა →</a>
+      <a href="#menu" class="btn btn-ghost">მენიუს ნახვა</a>
+    </div>
+    <div class="hero-meta">
+      <span>📍 <b>კოსტავას 25</b>,&nbsp;თბილისი</span>
+      <span>📞 <b>+995 500 509 555</b></span>
+      <span>🤍 <b>ქართული</b>&nbsp;სტუმართმოყვარეობა</span>
+    </div>
+  </div>
+  <a href="#statement" class="scroll-hint" aria-label="ქვემოთ"></a>
+</header>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>ქართული სამზარეულო</span><span>ნამდვილი გემოები</span><span>ისტორიული სახლი</span><span>ვერის უბანი</span><span>თბილი მასპინძლობა</span><span>ღვინო და სუფრა</span>
+    <span>ქართული სამზარეულო</span><span>ნამდვილი გემოები</span><span>ისტორიული სახლი</span><span>ვერის უბანი</span><span>თბილი მასპინძლობა</span><span>ღვინო და სუფრა</span>
+  </div>
+</div>
+
+<!-- ===== STATEMENT — გრანდიოზული ბანერი ===== -->
+<section class="statement" id="statement">
+  <div class="reveal">
+    <p class="kicker">Georgian Cuisine at its Best</p>
+    <h2>ნამდვილი ქართული გემოები <span class="em">აქ სახლობენ</span></h2>
+    <div class="orn">
+      <svg viewBox="0 0 400 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="20" y1="16" x2="150" y2="16"/><line x1="250" y1="16" x2="380" y2="16"/>
+        <path d="M150 16c12 0 14-10 22-10 6 0 6 8-2 8 8 0 8 8 2 8-8 0-10-14-22-6"/>
+        <path d="M250 16c-12 0-14-10-22-10-6 0-6 8 2 8-8 0-8 8-2 8 8 0 10-14 22-6"/>
+        <path d="M200 6 L208 16 L200 26 L192 16 Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HIGHLIGHTS ===== -->
+<section id="highlights">
+  <div class="sec-head reveal">
+    <span class="eyebrow">რას გთავაზობთ</span>
+    <h2>ნამდვილი <span class="em">ქართული</span> სუფრა</h2>
+    <p>ტრადიციული ქართული კერძები, თბილი მასპინძლობა და ისტორიული სახლის სითბო ვერის გულში</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="card-ico">🍽️</div>
+      <h3>ქართული სამზარეულო</h3>
+      <p>ტრადიციული ქართული კერძები, მომზადებული ნამდვილი გემოთი — Georgian cuisine at its best.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-ico">🏛️</div>
+      <h3>ისტორიული სახლი</h3>
+      <p>ძველი თბილისის ისტორიულ შენობაში, ვერის უბნის გულში, კოსტავას 25-ში.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-ico">🍷</div>
+      <h3>ღვინო და სუფრა</h3>
+      <p>ქართული ღვინო და უხვი სუფრა — ისე, როგორც ნამდვილ ქართულ სახლში.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-ico">🤍</div>
+      <h3>თბილი მასპინძლობა</h3>
+      <p>აქ ყველა სტუმარი ოჯახის წევრია — ნამდვილი ქართული სტუმართმოყვარეობა.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== რკინის ორნამენტული გამყოფი ===== -->
+<div class="iron-divider" aria-hidden="true">
+  <svg viewBox="0 0 600 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <line x1="30" y1="20" x2="250" y2="20"/><line x1="350" y1="20" x2="570" y2="20"/>
+    <path d="M250 20c0-12 16-12 24-4 6 6-2 14-10 10-6-3-2-12 8-10 12 2 14 14 28 14"/>
+    <path d="M350 20c0-12-16-12-24-4-6 6 2 14 10 10 6-3 2-12-8-10-12 2-14 14-28 14"/>
+    <path d="M300 8 L312 20 L300 32 L288 20 Z" fill="currentColor" stroke="none"/>
+    <circle cx="300" cy="20" r="3" fill="#F8F2E6" stroke="none"/>
+  </svg>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="about-glow"></div>
+  <div class="about-wrap">
+    <div class="about-img reveal">
+      <span class="tag">🍲 ნამდვილი ქართული გემო</span>
+      <img src="photos/about_us.png" alt="ტრადიციული ქართული კერძი — სახლი ვერაზე">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">ჩვენ შესახებ</span>
+      <h2>სახლი, სადაც გემო <span class="em">სახლობს</span></h2>
+      <p class="lead">სახლი ვერაზე — ეს არის ადგილი, სადაც ნამდვილი ქართული გემოები სახლობენ.</p>
+      <p>ძველი თბილისის ისტორიულ შენობაში, ვერის უბნის გულში, კოსტავას 25-ში, ჩვენ ვამზადებთ ტრადიციულ ქართულ კერძებს — ისე, როგორც ნამდვილ ქართულ სახლში.</p>
+      <p>აქ ყველა სტუმარი ოჯახის წევრია. თბილი მასპინძლობა, უხვი სუფრა და გულითადი გარემო — ეს ჩვენი ხელწერაა.</p>
+      <p>ქართული ღვინო, არომატული კერძები და ძველი თბილისის ხიბლი — ყველაფერი ერთ სახლში, ვერაზე.</p>
+      <div class="about-info">
+        <span>📍 <b>კოსტავას ქ. 25</b>, თბილისი</span>
+        <span>📞 <b>+995 500 509 555</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU GALLERY (flex-wrap პლეისჰოლდერები) ===== -->
+<section class="menu-sec" id="menu" style="max-width:none">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ჩვენი მენიუ</span>
+      <h2>ნამდვილი <span class="em">გემოები</span></h2>
+      <p>ტრადიციული ქართული კერძები — მალე აქ იხილავთ ჩვენი სამზარეულოს ნამდვილ ფოტოებს</p>
+    </div>
+    <div class="menu-grid">
+      <!-- 12 პლეისჰოლდერი — რეალური ფოტოები აქ ჩაიდება -->
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🥟</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ხინკალი #1</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🧀</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ხაჭაპური #2</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍷</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ღვინო #3</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍖</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>მწვადი #4</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🥘</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ჩაქაფული #5</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🥗</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>სალათი #6</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍆</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ბადრიჯანი #7</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍲</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ლობიო #8</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍞</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>პური #9</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍰</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>დესერტი #10</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍇</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ხილი #11</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">☕</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>სასმელი #12</small></div></div>
+    </div>
+    <p class="menu-note reveal">გსურთ სრული მენიუ? <a href="#contact">დაგვიკავშირდით</a> ან გვესტუმრეთ ადგილზე, კოსტავას 25-ში.</p>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="sec-head reveal">
+    <span class="eyebrow">შეფასებები</span>
+    <h2>რას <span class="em">ამბობენ</span> ჩვენი სტუმრები</h2>
+  </div>
+  <div class="quotes">
+    <div class="quote reveal">
+      <div class="qm">"</div>
+      <div class="stars-row">★★★★★</div>
+      <blockquote>ნამდვილი ქართული გემო ისტორიულ სახლში — თბილისში ჩემი საყვარელი ადგილია. თითქოს ბებიის სამზარეულოში ხარ.</blockquote>
+      <div class="qa"><div class="av"></div><div><strong>ნინო გელაშვილი</strong><small>სტუმარი</small></div></div>
+    </div>
+    <div class="quote reveal">
+      <div class="qm">"</div>
+      <div class="stars-row">★★★★★</div>
+      <blockquote>სახლი ვერაზე ნამდვილად სახლივით თბილია — კერძები, ღვინო და მასპინძლობა უმაღლეს დონეზე.</blockquote>
+      <div class="qa"><div class="av"></div><div><strong>გიორგი მაისურაძე</strong><small>სტუმარი</small></div></div>
+    </div>
+    <div class="quote reveal">
+      <div class="qm">"</div>
+      <div class="stars-row">★★★★★</div>
+      <blockquote>ვერის უბნის გული — ულამაზესი ისტორიული შენობა, გემრიელი ქართული კერძები და გულითადი მომსახურება. აუცილებლად დავბრუნდები!</blockquote>
+      <div class="qa"><div class="av"></div><div><strong>მარიამ კვარაცხელია</strong><small>სტუმარი</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA-ბანერი — დაჯავშნა ===== -->
+<section class="cta-band">
+  <div class="in reveal">
+    <h2>დაგვიჯავშნეთ <span style="font-family:var(--disp);font-style:italic">მაგიდა</span></h2>
+    <p>მოდი სტუმრად სახლში ვერაზე — ნამდვილი ქართული სუფრისა და თბილი საღამოსთვის.</p>
+    <a href="#contact" class="btn btn-light">დაჯავშნა →</a>
+    <br>
+    <a href="tel:+995500509555" class="cta-phone">📞 +995 500 509 555</a>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="sec-head reveal">
+    <span class="eyebrow">დაკავშირება</span>
+    <h2>მოგვწერეთ ან <span class="em">დაგვიჯავშნეთ</span></h2>
+    <p>გვესტუმრეთ კოსტავას 25-ში, დაგვირეკეთ ან შეავსეთ ფორმა — სიამოვნებით დაგხვდებით</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="reveal">
+      <div class="info-list">
+        <div class="info-row"><span class="ic">📍</span><span>25, კოსტავას ქ., თბილისი, 0108</span></div>
+        <div class="info-row"><span class="ic">📞</span><a href="tel:+995500509555">+995 500 509 555</a></div>
+        <div class="info-row"><span class="ic">✉️</span><a href="mailto:verahouse25@gmail.com">verahouse25@gmail.com</a></div>
+        <div class="info-row"><span class="ic">📷</span><a href="https://www.instagram.com/verahouse_/" target="_blank" rel="noopener">@verahouse_</a></div>
+        <div class="info-row"><span class="ic">📘</span><a href="https://www.facebook.com/sakhliveraze" target="_blank" rel="noopener">სახლი ვერაზე — Facebook</a></div>
+      </div>
+      <form onsubmit="return false">
+        <div class="field"><label>სახელი</label><input type="text" placeholder="თქვენი სახელი"></div>
+        <div class="field"><label>ტელეფონი</label><input type="tel" placeholder="+995 5XX XX XX XX"></div>
+        <div class="field"><label>შეტყობინება</label><textarea rows="3" placeholder="რამდენი სტუმარი, რომელი დღე და საათი?"></textarea></div>
+        <button class="btn btn-primary" type="submit">გაგზავნა →</button>
+      </form>
+    </div>
+    <div class="map reveal">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=25%20Kostava%20Street%2C%20Tbilisi&z=16&output=embed"
+        title="სახლი ვერაზე — რუკა"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <img class="foot-logo" src="photos/vera_house_logo.jpg" alt="სახლი ვერაზე — Vera House">
+      <p>ადგილი, სადაც ნამდვილი ქართული გემოები სახლობენ. ტრადიციული ქართული სამზარეულო ძველი თბილისის ისტორიულ შენობაში, ვერის უბანში.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/verahouse_/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.86s0 3.6-.07 4.86c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.9.07s-3.63 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.86c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.14 0-3.5 0-4.74.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7C3.43 9.1 3.43 9.46 3.43 12s0 2.9.07 4.14c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.07-1.24.07-1.6.07-4.14s0-2.9-.07-4.14c-.04-.9-.19-1.38-.32-1.7a2.85 2.85 0 0 0-.68-1.06 2.85 2.85 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32C15.5 4 15.14 4 12 4Zm0 3.06A4.94 4.94 0 1 1 12 16.94 4.94 4.94 0 0 1 12 7.06Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.15-2.94a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/sakhliveraze" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>ნავიგაცია</h5>
+      <a href="#menu">მენიუ</a>
+      <a href="#about">ჩვენ შესახებ</a>
+      <a href="#reviews">შეფასებები</a>
+      <a href="#contact">დაჯავშნა</a>
+    </div>
+    <div class="foot-col">
+      <h5>კონტაქტი</h5>
+      <a href="#contact">📍 კოსტავას ქ. 25, თბილისი</a>
+      <a href="tel:+995500509555">📞 +995 500 509 555</a>
+      <a href="mailto:verahouse25@gmail.com">✉️ verahouse25@gmail.com</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 სახლი ვერაზე · Vera House — ყველა უფლება დაცულია · შექმნილია <span class="heart">სიყვარულითა</span> და ქართული სტუმართმოყვარეობით</div>
+</footer>
+
+<script>
+  /* ===== INTRO — ფარდის დასრულება / გამოტოვება ===== */
+  (function(){
+    const intro=document.getElementById('intro');
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function endIntro(){
+      if(!intro||intro.classList.contains('done'))return;
+      intro.classList.add('done');
+      document.documentElement.classList.remove('intro-lock');
+    }
+    if(reduce){endIntro();return;}
+    document.documentElement.classList.add('intro-lock');
+    setTimeout(endIntro,3050);                                  /* ანიმაციის დასასრული */
+    document.getElementById('introSkip').addEventListener('click',endIntro);
+    intro.addEventListener('click',endIntro);
+  })();
+
+  /* ===== NAV — scroll ფონი + ბურგერი ===== */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  /* ===== REVEAL ON SCROLL ===== */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*.07)+'s';io.observe(el)});
+
+  /* ===== HERO — მსუბუქი parallax ნაპერწკლებზე ===== */
+  addEventListener('mousemove',e=>{
+    if(innerWidth<900)return;
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    const s=document.querySelector('.embers');
+    if(s)s.style.transform=`translate(${x*16}px,${y*16}px)`;
+  });
+</script>
+</body>
+</html>

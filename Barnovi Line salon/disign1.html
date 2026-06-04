@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barnovi Line — სილამაზის სალონი | ვაკე, თბილისი · Undertone</title>
+<meta name="description" content="Barnovi Line (ბარნოვი ლაინ) — პრემიუმ სილამაზის სალონი ვაკეში, ზაქარია ფალიაშვილის 39ა. კოლორისტიკა, თმის შეჭრა, თმის მკურნალობა (Goldwell/Balmain), მანიკიური/პედიკიური და მაკიაჟი. მთავარი სტილისტი ვახო ბარნოვი.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  /* ===================================================================
+     Barnovi Line — Warm Premium (კრემი + შამპანურ-ოქრო + ბლაში + espresso)
+  =================================================================== */
+  :root{
+    --cream:#FBF5EC; --cream-2:#F3E8D6; --ink:#2A2018; --ink-soft:#6E6055;
+    --espresso:#241C17; --espresso-2:#33271F;
+    --gold:#C29A4E; --gold-soft:#DBB874; --gold-deep:#A47E36;
+    --rose:#CB877D; --rose-soft:#E6B8AF; --line:rgba(42,32,24,.12);
+    --grad:linear-gradient(120deg,var(--gold),var(--rose));
+    --serif:"Noto Serif Georgian",Georgia,serif;
+    --sans:"Noto Sans Georgian",sans-serif;
+    --disp:"Fraunces",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.intro-lock{overflow:hidden;height:100%}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6;
+    background-image:radial-gradient(rgba(42,32,24,.022) 1px,transparent 1px);background-size:5px 5px}
+  body.cursor-on{cursor:none}
+  ::selection{background:var(--gold);color:#fff}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .gold-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    background-size:200% auto;animation:flow 6s linear infinite}
+  @keyframes flow{to{background-position:200% center}}
+
+  /* ---- custom cursor ---- */
+  .cursor,.cursor-d{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+  .cursor{width:7px;height:7px;background:var(--gold)}
+  .cursor-d{width:36px;height:36px;border:1.5px solid var(--gold);transition:width .3s,height .3s,background .3s,border-color .3s}
+  .cursor-d.big{width:66px;height:66px;background:rgba(194,154,78,.12);border-color:var(--rose)}
+  @media (pointer:coarse){.cursor,.cursor-d{display:none!important}}
+
+  /* ---- scroll progress ---- */
+  .progress{position:fixed;top:0;left:0;height:4px;background:var(--grad);z-index:300;width:0}
+
+  /* ===================================================================
+     INTRO — ფარდა (espresso + ოქროს ნაკერი + ლოგო)
+  =================================================================== */
+  #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 45%,#2c221b,#1a130f 75%);animation:introHide .01s linear forwards 2.8s}
+  #intro.done{display:none!important}
+  @keyframes introHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+  .curtain{position:absolute;top:-2%;bottom:-2%;width:51%;z-index:2;will-change:transform;
+    background:linear-gradient(180deg,#2a201a,#241C17 55%,#171009);box-shadow:inset 0 0 120px rgba(0,0,0,.5)}
+  .curtain.left{left:0;animation:partL 2.8s cubic-bezier(.76,0,.24,1) forwards}
+  .curtain.right{right:0;animation:partR 2.8s cubic-bezier(.76,0,.24,1) forwards}
+  .curtain.left::after,.curtain.right::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--grad);
+    box-shadow:0 0 24px rgba(194,154,78,.7)}
+  .curtain.left::after{right:0}.curtain.right::after{left:0}
+  @keyframes partL{0%,50%{transform:translateX(0)}100%{transform:translateX(-101%)}}
+  @keyframes partR{0%,50%{transform:translateX(0)}100%{transform:translateX(101%)}}
+  .intro-card{position:relative;z-index:5;text-align:center;animation:logoReveal 2.8s ease forwards}
+  .intro-logo{width:min(48vw,160px);border-radius:18px;box-shadow:0 0 0 1px rgba(219,184,116,.4),0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(194,154,78,.35)}
+  .intro-tag{margin-top:1.1rem;font-family:var(--disp);font-style:italic;font-size:1.05rem;color:var(--gold-soft);letter-spacing:.5px}
+  .intro-skip{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:6;color:rgba(251,245,236,.5);
+    font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;animation:skipFade 1s 1.3s both}
+  @keyframes skipFade{from{opacity:0}to{opacity:1}}
+  @keyframes logoReveal{0%{opacity:0;transform:scale(.85) translateY(12px);filter:blur(8px)}
+    18%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}54%{opacity:1;transform:scale(1.02)}
+    66%{opacity:0;transform:scale(1.1);filter:blur(5px)}100%{opacity:0}}
+
+  /* ===================================================================
+     NAV
+  =================================================================== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+    padding:1.2rem clamp(1.2rem,5vw,4rem);transition:.4s}
+  nav.scrolled{background:rgba(251,245,236,.86);backdrop-filter:blur(13px);box-shadow:0 1px 0 var(--line);padding-top:.85rem;padding-bottom:.85rem}
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+  .brand img{width:44px;height:44px;object-fit:cover;border-radius:11px;box-shadow:0 4px 14px rgba(42,32,24,.25),0 0 0 1px var(--gold)}
+  .brand .w{font-family:var(--serif);font-weight:800;font-size:1.3rem;letter-spacing:.5px}
+  .brand .w b{color:var(--gold-deep)}
+  .nav-links{display:flex;gap:1.9rem;align-items:center}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:.94rem;font-weight:500;position:relative;transition:.3s}
+  .nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--grad);transition:.3s}
+  .nav-links a:not(.nav-cta):hover{color:var(--gold-deep)}
+  .nav-links a:not(.nav-cta):hover::after{width:100%}
+  .nav-cta{background:var(--ink);color:var(--cream)!important;padding:.6rem 1.4rem;border-radius:30px;font-weight:600!important}
+  .nav-cta:hover{background:var(--gold-deep);transform:translateY(-2px)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+
+  /* ===================================================================
+     HERO
+  =================================================================== */
+  header{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:7.5rem clamp(1.2rem,5vw,4rem) 3rem}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0}
+  .blob.b1{width:480px;height:480px;background:var(--gold);top:-110px;right:-120px;animation:float1 15s ease-in-out infinite}
+  .blob.b2{width:380px;height:380px;background:var(--rose);bottom:-90px;left:-100px;animation:float2 19s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,40px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-30px)}}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3rem;align-items:center;max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:1.4rem}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h1{font-family:var(--serif);font-size:clamp(2.7rem,6vw,5rem);line-height:1.03;font-weight:800;letter-spacing:-1.5px;margin-bottom:1.5rem}
+  h1 .em{font-family:var(--disp);font-style:italic;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  h1 span{display:block;opacity:0;transform:translateY(28px);animation:rise .9s forwards}
+  h1 span:nth-child(1){animation-delay:2.65s}
+  h1 span:nth-child(2){animation-delay:2.8s}
+  .hero-text>p{font-size:1.14rem;color:var(--ink-soft);max-width:470px;margin-bottom:2.2rem;opacity:0;transform:translateY(28px);animation:rise .9s 3s forwards}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;transform:translateY(28px);animation:rise .9s 3.15s forwards}
+  .btn{padding:.95rem 2rem;border-radius:34px;font-family:var(--sans);font-weight:600;font-size:1rem;cursor:pointer;border:none;
+    transition:.35s;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;will-change:transform}
+  .btn-primary{background:var(--ink);color:var(--cream)}
+  .btn-primary:hover{background:var(--gold-deep);transform:translateY(-3px);box-shadow:0 16px 34px rgba(164,126,54,.35)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream);transform:translateY(-3px)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .eyebrow{opacity:0;transform:translateY(20px);animation:rise .8s 2.55s forwards}
+
+  .hero-visual{position:relative;height:480px;opacity:0;animation:fadeIn 1s 2.85s forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  .hero-img{position:absolute;inset:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(42,32,24,.3);
+    transform:rotate(-3deg);clip-path:inset(0 0 100% 0);animation:wipe 1.1s 2.9s cubic-bezier(.76,0,.24,1) forwards}
+  @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.4) 50%,transparent 68%);
+    transform:translateX(-120%);animation:shine 5.5s ease-in-out 3.8s infinite}
+  @keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  .badge-float{position:absolute;background:var(--cream);border-radius:20px;padding:.95rem 1.25rem;box-shadow:0 16px 36px rgba(42,32,24,.2);
+    z-index:4;display:flex;align-items:center;gap:.7rem}
+  .badge-float.top{top:-20px;right:24px;animation:bob 4s ease-in-out infinite}
+  .badge-float.bot{bottom:34px;right:-22px;animation:bob 4s ease-in-out infinite .8s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .badge-float .num{font-family:var(--disp);font-size:1.6rem;font-weight:700;color:var(--gold-deep)}
+  .badge-float .lbl{font-size:.76rem;color:var(--ink-soft);line-height:1.3}
+
+  /* ===================================================================
+     MARQUEE (ორმაგი)
+  =================================================================== */
+  .marquee{background:var(--ink);color:var(--cream);padding:1rem 0;overflow:hidden;white-space:nowrap}
+  .marquee.r2{background:transparent;color:var(--ink);border-block:1px solid var(--line)}
+  .marquee-track{display:inline-flex;gap:3rem;font-family:var(--disp);font-style:italic;font-size:1.4rem;animation:scroll 24s linear infinite}
+  .marquee.r2 .marquee-track{animation:scrollR 28s linear infinite;font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:1rem;font-family:var(--sans)}
+  .marquee-track span{display:inline-flex;align-items:center;gap:3rem}
+  .marquee-track span::after{content:"✦";color:var(--gold-soft);font-style:normal}
+  .marquee.r2 .marquee-track span::after{content:"•";color:var(--rose)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @keyframes scrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+
+  /* ===================================================================
+     SECTIONS
+  =================================================================== */
+  section{padding:6rem clamp(1.2rem,5vw,4rem);max-width:1200px;margin:0 auto;position:relative}
+  .sec-head{text-align:center;max-width:660px;margin:0 auto 3.4rem}
+  .sec-head .eyebrow{justify-content:center}
+  .sec-head .eyebrow::after{content:"";width:34px;height:1px;background:var(--gold)}
+  h2{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.3rem);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:1rem}
+  h2 .em{font-family:var(--disp);font-style:italic;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sec-head p{color:var(--ink-soft);font-size:1.08rem}
+  .reveal{opacity:0;transform:translateY(42px);transition:.8s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;max-width:980px;margin:0 auto}
+  .stat{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:1.8rem 1rem;text-align:center;transition:.35s}
+  .stat:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(42,32,24,.12);border-color:transparent}
+  .stat .n{font-family:var(--disp);font-weight:700;font-size:2.3rem;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .l{font-size:.84rem;color:var(--ink-soft);margin-top:.4rem;font-weight:500}
+
+  /* services cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .card{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:2rem;transition:transform .3s,box-shadow .3s,border-color .3s;
+    position:relative;overflow:hidden;will-change:transform}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:.4s}
+  .card:hover{box-shadow:0 26px 54px rgba(42,32,24,.16);border-color:transparent}
+  .card:hover::before{transform:scaleX(1)}
+  .card-ico{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:1.3rem;font-size:1.75rem;
+    background:linear-gradient(135deg,var(--cream-2),#EBD7B3);box-shadow:inset 0 0 0 1px rgba(194,154,78,.25)}
+  .card h3{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin-bottom:.55rem}
+  .card p{color:var(--ink-soft);font-size:.96rem}
+
+  /* about (Vakho) split */
+  .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.4rem;align-items:center}
+  .split-visual{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 26px 56px rgba(42,32,24,.24);aspect-ratio:4/5}
+  .split-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:1.2s cubic-bezier(.16,1,.3,1)}
+  .split-visual.in img{transform:scale(1)}
+  .split-visual .tag{position:absolute;top:20px;left:20px;background:rgba(251,245,236,.92);backdrop-filter:blur(6px);padding:.5rem 1rem;border-radius:30px;
+    font-size:.82rem;font-weight:600;z-index:2;color:var(--gold-deep)}
+  .split h2{text-align:left}
+  .split .feat{display:flex;gap:1rem;margin-bottom:1.3rem;align-items:flex-start}
+  .split .feat .n{font-family:var(--disp);font-style:italic;font-size:1.5rem;color:var(--gold-deep);font-weight:600;flex-shrink:0}
+  .split .feat h4{font-family:var(--serif);font-size:1.14rem;margin-bottom:.2rem}
+  .split .feat p{color:var(--ink-soft);font-size:.95rem}
+
+  /* works gallery (placeholders) */
+  .menu-note{text-align:center;margin-top:2.4rem;color:var(--ink-soft)}
+  .menu-note a{color:var(--gold-deep);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold)}
+  .works{display:flex;flex-wrap:wrap;gap:1.3rem;justify-content:center}
+  .work{flex:1 1 calc(25% - 1.3rem);min-width:220px;max-width:300px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+    border:2px dashed rgba(194,154,78,.5);background:linear-gradient(160deg,var(--cream),var(--cream-2));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;padding:1.2rem;
+    transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;will-change:transform}
+  .work::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s}
+  .work:hover{border-color:transparent;box-shadow:0 24px 50px rgba(42,32,24,.18)}
+  .work:hover::before{opacity:.12}
+  .work .ico{font-size:2rem;position:relative;z-index:2}
+  .work .t{font-family:var(--serif);font-weight:700;font-size:1rem;position:relative;z-index:2;line-height:1.3}
+  .work small{color:var(--ink-soft);font-size:.8rem;font-weight:600;position:relative;z-index:2}
+
+  /* testimonial */
+  .quote-wrap{background:linear-gradient(160deg,var(--espresso),var(--espresso-2));border-radius:36px;padding:4rem clamp(1.5rem,4vw,3.5rem);
+    color:var(--cream);position:relative;overflow:hidden;text-align:center}
+  .quote-wrap::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--gold);filter:blur(90px);opacity:.35;top:-120px;left:-60px}
+  .quote-wrap::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--rose);filter:blur(90px);opacity:.3;bottom:-120px;right:-60px}
+  .quote-wrap .qmark{font-family:var(--disp);font-size:5.5rem;color:var(--gold-soft);line-height:.5;opacity:.7;position:relative;z-index:2}
+  .quote-wrap .stars{color:var(--gold-soft);letter-spacing:4px;margin:.4rem 0;position:relative;z-index:2}
+  .quote-wrap blockquote{font-family:var(--serif);font-size:clamp(1.35rem,3vw,2.1rem);font-weight:500;max-width:780px;margin:.6rem auto 1.8rem;
+    position:relative;z-index:2;line-height:1.4}
+  .quote-author{display:flex;align-items:center;justify-content:center;gap:1rem;position:relative;z-index:2}
+  .quote-author .av{width:54px;height:54px;border-radius:50%;background:var(--grad)}
+  .quote-author .info{text-align:left}
+  .quote-author strong{font-family:var(--serif);display:block}
+  .quote-author small{opacity:.75}
+
+  /* booking CTA */
+  .cta-card{background:var(--grad);border-radius:40px;padding:clamp(2.5rem,6vw,5rem);color:#fff;position:relative;overflow:hidden;text-align:center}
+  .cta-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.35),transparent 52%)}
+  .cta-card h2{color:#fff;position:relative;z-index:2}
+  .cta-card p{font-size:1.12rem;opacity:.95;max-width:520px;margin:1rem auto 2rem;position:relative;z-index:2}
+  .cta-actions{position:relative;z-index:2;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;align-items:center}
+  .cta-card .btn-light{background:#fff;color:var(--gold-deep)}
+  .cta-card .btn-light:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.2)}
+  .cta-card .phone{color:#fff;font-family:var(--disp);font-weight:700;font-size:1.4rem;text-decoration:none}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch;margin-top:2.4rem}
+  .info-list{display:flex;flex-direction:column;gap:.9rem}
+  .info-row{display:flex;align-items:center;gap:.9rem;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.1rem;
+    font-weight:500;transition:.3s}
+  .info-row:hover{transform:translateX(4px);box-shadow:0 14px 30px rgba(42,32,24,.1)}
+  .info-row a{text-decoration:none}.info-row a:hover{color:var(--gold-deep)}
+  .info-row .ic{width:44px;height:44px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;font-size:1.1rem;
+    background:linear-gradient(135deg,var(--cream-2),#EBD7B3);color:var(--gold-deep)}
+  .map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:320px;box-shadow:0 18px 40px rgba(42,32,24,.14)}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+
+  /* footer */
+  footer{background:linear-gradient(160deg,var(--espresso),var(--espresso-2));color:var(--cream);padding:4rem clamp(1.2rem,5vw,4rem) 2rem;margin-top:4rem}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto 3rem}
+  .foot-brand{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+  .foot-brand img{width:46px;height:46px;object-fit:cover;border-radius:11px;box-shadow:0 0 0 1px var(--gold)}
+  .foot-brand .w{font-family:var(--serif);font-weight:800;font-size:1.3rem}
+  .foot-grid>div>p{opacity:.72;max-width:300px}
+  .foot-col h5{font-family:var(--serif);margin-bottom:1rem;font-size:1.05rem;color:var(--gold-soft)}
+  .foot-col a{display:block;color:var(--cream);opacity:.74;text-decoration:none;margin-bottom:.5rem;transition:.3s}
+  .foot-col a:hover{opacity:1;color:var(--gold-soft);padding-left:6px}
+  .foot-bottom{border-top:1px solid rgba(251,245,236,.15);padding-top:2rem;text-align:center;opacity:.62;font-size:.9rem;max-width:1200px;margin:0 auto}
+
+  @media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.work{flex:1 1 calc(33.333% - 1.3rem)}}
+  @media(max-width:880px){
+    .hero-grid,.split,.contact-grid,.foot-grid{grid-template-columns:1fr;gap:2.5rem}
+    .hero-visual{height:400px;order:-1}.split-visual{max-width:420px;margin:0 auto}
+    .stats{grid-template-columns:1fr 1fr}
+    .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:78%;background:var(--cream);flex-direction:column;justify-content:center;
+      padding:2rem;transition:.4s;box-shadow:-10px 0 40px rgba(42,32,24,.2);z-index:99;gap:1.6rem}
+    .nav-links.open{right:0}.burger{display:flex;z-index:100}
+  }
+  @media(max-width:600px){.cards{grid-template-columns:1fr}.work{flex:1 1 calc(50% - 1.3rem);min-width:0}}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    h1 span,.hero-text>p,.hero-btns,.eyebrow,.hero-visual{opacity:1;transform:none}
+    .hero-img{clip-path:none;transform:rotate(-3deg)}
+    #intro{display:none}.cursor,.cursor-d{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-d" id="cursorD"></div>
+
+<!-- ===== INTRO ===== -->
+<div id="intro">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="intro-card">
+    <img class="intro-logo" src="photos/barnovi_line_logo.jpg" alt="Barnovi Line">
+    <div class="intro-tag">Beauty Salon · Undertone</div>
+  </div>
+  <span class="intro-skip" id="introSkip">გამოტოვება</span>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <a class="brand" href="#top"><img src="photos/barnovi_line_logo.jpg" alt="Barnovi Line"><span class="w">Barnovi <b>Line</b></span></a>
+  <div class="nav-links" id="navlinks">
+    <a href="#services">სერვისები</a>
+    <a href="#about">ჩვენ შესახებ</a>
+    <a href="#works">ნამუშევრები</a>
+    <a href="#reviews">შეფასებები</a>
+    <a href="#book" class="nav-cta">დაჯავშნა</a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Beauty Salon · ვაკე, თბილისი</span>
+      <h1>
+        <span>შენი სილამაზის</span>
+        <span><i class="em">ხელწერა</i></span>
+      </h1>
+      <p>კოლორისტიკა, თმის მკურნალობა, მანიკიური და მაკიაჟი — მიიღე ყოველთვის საუკეთესო შედეგი ბარნოვი ლაინის სპეციალისტებთან ერთად.</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn btn-primary" data-magnet>დაჯავშნე ვიზიტი →</a>
+        <a href="#services" class="btn btn-ghost" data-magnet>სერვისები</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img"><img src="photos/background.jpg" alt="Barnovi Line — კოლორისტიკა"></div>
+      <div class="badge-float top"><div class="num">4.6★</div><div class="lbl">29+ შეფასება<br>Beauty Salon</div></div>
+      <div class="badge-float bot"><div class="num gold-text">Vakho</div><div class="lbl">მთავარი<br>კოლორისტი</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MARQUEE (double) ===== -->
+<div class="marquee"><div class="marquee-track">
+  <span>Coloristics</span><span>Haircut</span><span>Hair Healing</span><span>Make-up</span><span>Manicure</span><span>Balayage</span>
+  <span>Coloristics</span><span>Haircut</span><span>Hair Healing</span><span>Make-up</span><span>Manicure</span><span>Balayage</span>
+</div></div>
+<div class="marquee r2"><div class="marquee-track">
+  <span>Goldwell</span><span>Balmain</span><span>Undertone</span><span>Barnovi Line</span><span>Tbilisi · Vake</span>
+  <span>Goldwell</span><span>Balmain</span><span>Undertone</span><span>Barnovi Line</span><span>Tbilisi · Vake</span>
+</div></div>
+
+<!-- ===== STATS ===== -->
+<section style="padding-top:4rem;padding-bottom:1rem">
+  <div class="stats reveal">
+    <div class="stat"><div class="n">4.6★</div><div class="l">სტუმრების შეფასება</div></div>
+    <div class="stat"><div class="n">3.3K</div><div class="l">გამომწერი</div></div>
+    <div class="stat"><div class="n">770+</div><div class="l">ნამუშევარი</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">სერვისის მიმართულება</div></div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="sec-head reveal">
+    <span class="eyebrow">ჩვენი სერვისები</span>
+    <h2>ხელოვნება, სახელად <span class="em">Undertone</span></h2>
+    <p>ხუთი მიმართულება — ერთ პრემიუმ სივრცეში, ვაკის გულში</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal"><div class="card-ico">🎨</div><h3>კოლორისტიკა</h3><p>ომბრე, ბალაიაჟი და ფერის კორექცია — ბლონდინი და ტრანსფორმაციები ვახო ბარნოვისგან.</p></div>
+    <div class="card reveal"><div class="card-ico">✂️</div><h3>თმის შეჭრა &amp; ბრაშინგი</h3><p>შეჭრა, ფორმა და ბრაშინგი — შენს სტილსა და სახეზე იდეალურად მორგებული.</p></div>
+    <div class="card reveal"><div class="card-ico">💆‍♀️</div><h3>თმის მკურნალობა</h3><p>თმის აღდგენა და გაჯანსაღება პროფესიული ხაზებით — Goldwell და Balmain.</p></div>
+    <div class="card reveal"><div class="card-ico">💅</div><h3>მანიკიური &amp; პედიკიური</h3><p>მანიკიური, პედიკიური და ფრჩხილების დიზაინი — სრულყოფილ ხელებამდე.</p></div>
+    <div class="card reveal"><div class="card-ico">💄</div><h3>მაკიაჟი</h3><p>პროფესიული მაკიაჟი ღონისძიების, ფოტოსესიისა და ქორწილისთვის.</p></div>
+    <div class="card reveal"><div class="card-ico">✨</div><h3>კონსულტაცია</h3><p>ინდივიდუალური მიდგომა — შევარჩევთ შენთვის იდეალურ ფერსა და მოვლას.</p></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT (Vakho) ===== -->
+<section id="about">
+  <div class="split">
+    <div class="split-visual reveal">
+      <span class="tag">✂️ ვახო ბარნოვი</span>
+      <img src="photos/about_us.jpg" alt="ვახო ბარნოვი — მთავარი სტილისტი">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">ჩვენ შესახებ</span>
+      <h2>მასტერი, რომელსაც <span class="em">ენდობი</span></h2>
+      <p style="color:var(--ink-soft);margin-bottom:1.8rem">Barnovi Line — პრემიუმ სილამაზის სალონი ვაკეში, კონცეფციით „Undertone". სალონს ხელმძღვანელობს მთავარი სტილისტი და კოლორისტი ვახო ბარნოვი.</p>
+      <div class="feat"><div class="n">01</div><div><h4>ფერის ოსტატი</h4><p>კომპლექსური შეღებვა, ბალაიაჟი და ბლონდინი — ქალაქის ერთ-ერთი საუკეთესო ფერის ტრანსფორმაციისთვის.</p></div></div>
+      <div class="feat"><div class="n">02</div><div><h4>პრემიუმ პროდუქტი</h4><p>ვმუშაობთ მხოლოდ მაღალი კლასის ხაზებით — Goldwell და Balmain.</p></div></div>
+      <div class="feat"><div class="n">03</div><div><h4>ყურადღება დეტალზე</h4><p>თბილი, კომფორტული გარემო და ინდივიდუალური მიდგომა ყოველ სტუმართან.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKS (placeholders) ===== -->
+<section id="works">
+  <div class="sec-head reveal">
+    <span class="eyebrow">ნამუშევრები</span>
+    <h2>ჩვენი <span class="em">ხელწერა</span></h2>
+    <p>მალე აქ იხილავთ ჩვენი ნამუშევრების პორტფოლიოს — ფერი, შეჭრა და სტილი</p>
+  </div>
+  <div class="works">
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>კოლორისტიკა #1</small></div>
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>ბალაიაჟი #2</small></div>
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>შეჭრა #3</small></div>
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>მაკიაჟი #4</small></div>
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>მანიკიური #5</small></div>
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>ბლონდინი #6</small></div>
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>სტილი #7</small></div>
+    <div class="work reveal"><span class="ico">📷</span><span class="t">აქ შეიძლება იყოს<br>თქვენი ფოტო</span><small>მკურნალობა #8</small></div>
+  </div>
+  <p class="menu-note reveal">გსურს მეტი? იხილე ჩვენი ნამუშევრები <a href="https://www.instagram.com/barnovi_line/" target="_blank" rel="noopener">Instagram-ზე</a>.</p>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="quote-wrap reveal">
+    <div class="qmark">"</div>
+    <div class="stars">★★★★★</div>
+    <blockquote>ვახომ ჩემი თმის ფერი ნამდვილ ხელოვნებად აქცია. ბარნოვი ლაინი ქალაქში საუკეთესოა ფერის ტრანსფორმაციისთვის — პროფესიონალიზმი და ყურადღება დეტალზე.</blockquote>
+    <div class="quote-author"><div class="av"></div><div class="info"><strong>დიანა წურწუმია</strong><small>სტუმარი · 4.6★ შეფასება</small></div></div>
+  </div>
+</section>
+
+<!-- ===== BOOKING + CONTACT ===== -->
+<section id="book">
+  <div class="cta-card reveal">
+    <h2>დაჯავშნე შენი ვიზიტი</h2>
+    <p>ჯავშანი რეკომენდებულია — დაგვირეკე ან მოგვწერე Instagram-ზე და მიიღე საუკეთესო შედეგი.</p>
+    <div class="cta-actions">
+      <a href="tel:+995593389803" class="btn btn-light" data-magnet>📞 დარეკვა</a>
+      <a href="https://www.instagram.com/barnovi_line/" target="_blank" rel="noopener" class="phone">@barnovi_line →</a>
+    </div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="info-list">
+      <div class="info-row"><span class="ic">📍</span><span>ზაქარია ფალიაშვილის 39ა, თბილისი (ვაკე)</span></div>
+      <div class="info-row"><span class="ic">📞</span><a href="tel:+995593389803">+995 593 38 98 03</a></div>
+      <div class="info-row"><span class="ic">📞</span><a href="tel:+995593332923">+995 593 33 29 23</a></div>
+      <div class="info-row"><span class="ic">🕙</span><span>ყოველდღე 10:00–20:00 · ჯავშნით</span></div>
+      <div class="info-row"><span class="ic">📷</span><a href="https://www.instagram.com/barnovi_line/" target="_blank" rel="noopener">@barnovi_line</a></div>
+      <div class="info-row"><span class="ic">📘</span><a href="https://www.facebook.com/BarnoviLine/" target="_blank" rel="noopener">Barnovi Line — Facebook</a></div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Zakaria%20Paliashvili%20Street%2039a%2C%20Tbilisi&z=16&output=embed"
+        title="Barnovi Line — რუკა"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand"><img src="photos/barnovi_line_logo.jpg" alt="Barnovi Line"><span class="w">Barnovi Line</span></div>
+      <p>პრემიუმ სილამაზის სალონი ვაკეში. კოლორისტიკა, თმის მკურნალობა, მანიკიური და მაკიაჟი — კონცეფციით „Undertone".</p>
+    </div>
+    <div class="foot-col"><h5>სერვისები</h5><a href="#services">კოლორისტიკა</a><a href="#services">თმის შეჭრა</a><a href="#services">მკურნალობა</a><a href="#services">მაკიაჟი</a></div>
+    <div class="foot-col"><h5>კონტაქტი</h5>
+      <a href="tel:+995593389803">+995 593 38 98 03</a>
+      <a href="https://www.instagram.com/barnovi_line/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/BarnoviLine/" target="_blank" rel="noopener">Facebook</a>
+      <a href="#book">ფალიაშვილის 39ა, ვაკე</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 Barnovi Line — სილამაზის სალონი · ვაკე, თბილისი</div>
+</footer>
+
+<script>
+  /* ===== INTRO ===== */
+  (function(){
+    const intro=document.getElementById('intro');
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function endIntro(){if(!intro||intro.classList.contains('done'))return;intro.classList.add('done');document.documentElement.classList.remove('intro-lock');}
+    if(reduce){endIntro();return;}
+    document.documentElement.classList.add('intro-lock');
+    setTimeout(endIntro,2850);
+    document.getElementById('introSkip').addEventListener('click',endIntro);
+    intro.addEventListener('click',endIntro);
+  })();
+
+  /* ===== NAV + BURGER ===== */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  /* ===== SCROLL PROGRESS ===== */
+  const prog=document.getElementById('progress');
+  addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%';});
+
+  /* ===== REVEAL (stagger) ===== */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+  document.querySelectorAll('.reveal,.split-visual').forEach((el,i)=>{el.style.transitionDelay=(i%4*.08)+'s';io.observe(el)});
+
+  /* ===== ANIMATED COUNTERS ===== */
+  const co=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;co.unobserve(e.target);
+    const el=e.target,txt=el.textContent,m=txt.match(/[\d.]+/);if(!m)return;
+    const end=parseFloat(m[0]),i0=txt.indexOf(m[0]),pre=txt.slice(0,i0),suf=txt.slice(i0+m[0].length);let t=0;
+    const step=()=>{t+=end/36;if(t<end){el.textContent=pre+(end%1?t.toFixed(1):Math.floor(t))+suf;requestAnimationFrame(step)}else el.textContent=txt};
+    step();
+  }),{threshold:.5});
+  document.querySelectorAll('.stat .n').forEach(c=>co.observe(c));
+
+  /* ===== CUSTOM CURSOR (ნაზი ოქროსფერი) ===== */
+  (function(){
+    if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const dot=document.getElementById('cursor'),ring=document.getElementById('cursorD');
+    document.body.classList.add('cursor-on');
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+    (function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+    document.querySelectorAll('a,button,.card,.work,.stat,.info-row,[data-magnet]').forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('big'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+    });
+  })();
+
+  /* ===== MAGNETIC BUTTONS ===== */
+  (function(){
+    if(matchMedia('(pointer:coarse)').matches)return;
+    document.querySelectorAll('[data-magnet]').forEach(b=>{
+      b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
+        b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.28}px,${(e.clientY-r.top-r.height/2)*.4}px)`;});
+      b.addEventListener('mouseleave',()=>b.style.transform='');
+    });
+  })();
+
+  /* ===== CARD / WORK TILT ===== */
+  (function(){
+    if(matchMedia('(pointer:coarse)').matches)return;
+    document.querySelectorAll('.card,.work').forEach(c=>{
+      c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        c.style.transform=`translateY(-6px) perspective(700px) rotateX(${-py*6}deg) rotateY(${px*6}deg)`;});
+      c.addEventListener('mouseleave',()=>c.style.transform='');
+    });
+  })();
+
+  /* ===== HERO PARALLAX ===== */
+  addEventListener('mousemove',e=>{
+    if(innerWidth<880)return;
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    const p=document.querySelector('.hero-img');
+    if(p)p.style.transform=`rotate(-3deg) translate(${x*16}px,${y*16}px)`;
+  });
+</script>
+</body>
+</html>

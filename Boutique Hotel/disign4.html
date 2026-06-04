@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAY — Boutique Hotel | მყუდრო ბუტიკ-სასტუმრო ძველ თბილისში · Dal 2018</title>
+<meta name="description" content="Stay Boutique Hotel — მყუდრო ბუტიკ-სასტუმრო თბილისის ისტორიულ ცენტრში, ძმები კაკაბაძეების 26. სახლური საუზმე-ბუფეტი, ბუხრიანი ოთახები, ტერასა, 3 წუთი რუსთაველის მეტრომდე. 4.9★.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  /* ===================================================================
+     Stay Boutique Hotel — Editorial White + ფირუზისფერი (თეთრეული/ფასადი)
+  =================================================================== */
+  :root{
+    --paper:#FCFBF7; --paper-2:#F0EEE6; --card:#FFFFFF;
+    --ink:#1E2A2C; --ink-soft:#62706F;
+    --accent:#2E9B91; --accent-soft:#43B5AA; --accent-deep:#1E7268;
+    --gold:#C2A35A; --line:rgba(30,42,44,.13);
+    --serif:"Noto Serif Georgian",Georgia,serif;
+    --sans:"Noto Sans Georgian",sans-serif;
+    --disp:"Fraunces",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.intro-lock{overflow:hidden;height:100%}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);
+    overflow-x:hidden;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:var(--paper)}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ===================================================================
+     INTRO — ფარდის გახსნა (ღია/აბრეშუმისებრი, ფირუზის ნაკერით)
+  =================================================================== */
+  #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;background:linear-gradient(160deg,#FCFBF7,#EFEDE4);
+    animation:introHide .01s linear forwards 2.85s}
+  #intro.done{display:none!important}
+  @keyframes introHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+  .curtain{position:absolute;top:-2%;bottom:-2%;width:51%;z-index:2;will-change:transform;
+    background:
+      linear-gradient(90deg,rgba(30,42,44,.06),transparent 22%),
+      repeating-linear-gradient(90deg,rgba(30,42,44,.025) 0 22px,transparent 22px 46px),
+      linear-gradient(180deg,#FBFAF5,#F3F1E9 55%,#EDEAE0);
+    box-shadow:inset 0 0 90px rgba(30,42,44,.06)}
+  .curtain.left{left:0;animation:partL 2.85s cubic-bezier(.76,0,.24,1) forwards;box-shadow:inset -30px 0 50px -30px rgba(30,42,44,.18)}
+  .curtain.right{right:0;animation:partR 2.85s cubic-bezier(.76,0,.24,1) forwards;box-shadow:inset 30px 0 50px -30px rgba(30,42,44,.18)}
+  .curtain.left::after,.curtain.right::after{content:"";position:absolute;top:0;bottom:0;width:2px;
+    background:linear-gradient(180deg,var(--accent-soft),var(--accent),var(--accent-deep));
+    box-shadow:0 0 20px rgba(46,155,145,.6)}
+  .curtain.left::after{right:0}.curtain.right::after{left:0}
+  @keyframes partL{0%,50%{transform:translateX(0)}100%{transform:translateX(-101%)}}
+  @keyframes partR{0%,50%{transform:translateX(0)}100%{transform:translateX(101%)}}
+  .intro-card{position:relative;z-index:5;text-align:center;animation:logoReveal 2.85s ease forwards}
+  .intro-card .dia{width:12px;height:12px;border:1.5px solid var(--accent);transform:rotate(45deg);margin:0 auto 1.4rem}
+  .intro-card .w{font-family:var(--disp);font-weight:600;font-size:clamp(3rem,9vw,5.5rem);letter-spacing:.04em;
+    line-height:1;color:var(--ink)}
+  .intro-card .sub{margin-top:1rem;font-size:.8rem;letter-spacing:5px;text-transform:uppercase;color:var(--accent)}
+  .intro-skip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:6;
+    color:rgba(30,42,44,.45);font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;
+    cursor:pointer;animation:skipFade 1s ease 1.3s both}
+  @keyframes skipFade{from{opacity:0}to{opacity:1}}
+  @keyframes logoReveal{
+    0%{opacity:0;transform:scale(.94) translateY(12px);filter:blur(6px)}
+    20%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+    54%{opacity:1;transform:scale(1.01)}
+    66%{opacity:0;transform:scale(1.06);filter:blur(4px)}
+    100%{opacity:0}
+  }
+
+  /* ===================================================================
+     NAV
+  =================================================================== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;
+    align-items:center;padding:1.6rem clamp(1.2rem,5vw,4.5rem);transition:.45s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(252,251,247,.84);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding-top:1.05rem;padding-bottom:1.05rem}
+  .logo{font-family:var(--disp);font-weight:600;font-size:1.5rem;letter-spacing:1px;
+    display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+  .logo span.dia{width:9px;height:9px;border:1.5px solid var(--accent);transform:rotate(45deg)}
+  .logo small{font-family:var(--sans);font-weight:400;font-size:.62rem;letter-spacing:2.5px;
+    text-transform:uppercase;color:var(--ink-soft);margin-left:.1rem}
+  .nav-links{display:flex;gap:2.4rem;align-items:center}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:400;letter-spacing:.4px;position:relative;transition:.3s}
+  .nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--accent);transition:.35s}
+  .nav-links a:not(.nav-cta):hover{color:var(--accent)}
+  .nav-links a:not(.nav-cta):hover::after{width:100%}
+  .nav-cta{border:1px solid var(--ink);padding:.55rem 1.4rem;font-weight:500!important;letter-spacing:.6px;transition:.4s}
+  .nav-cta:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)!important}
+  .burger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none}
+  .burger span{width:26px;height:1.5px;background:var(--ink);transition:.3s}
+
+  /* ===================================================================
+     HERO
+  =================================================================== */
+  header{min-height:100vh;display:flex;align-items:center;position:relative;padding:8.5rem clamp(1.2rem,5vw,4.5rem) 3rem}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);
+    align-items:center;max-width:1280px;margin:0 auto;width:100%}
+  .eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.74rem;font-weight:500;
+    letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem}
+  .eyebrow::before{content:"";width:46px;height:1px;background:var(--accent)}
+  h1{font-family:var(--serif);font-size:clamp(2.7rem,6.5vw,5.4rem);line-height:1;font-weight:700;
+    letter-spacing:-1.6px;margin-bottom:1.8rem}
+  h1 .em{font-family:var(--disp);font-style:italic;color:var(--accent);font-weight:500}
+  .mask{display:block;overflow:hidden}
+  .mask>span{display:block;transform:translateY(110%);animation:unmask 1s cubic-bezier(.16,1,.3,1) forwards}
+  .mask:nth-child(1)>span{animation-delay:2.55s}
+  .mask:nth-child(2)>span{animation-delay:2.68s}
+  .mask:nth-child(3)>span{animation-delay:2.81s}
+  @keyframes unmask{to{transform:translateY(0)}}
+  .hero-text>p{font-size:1.13rem;color:var(--ink-soft);max-width:460px;margin-bottom:2.4rem;opacity:0;animation:fade 1s 3s forwards}
+  .hero-btns{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;opacity:0;animation:fade 1s 3.15s forwards}
+  @keyframes fade{to{opacity:1}}
+  .btn{padding:1rem 2.1rem;font-family:var(--sans);font-weight:500;font-size:.95rem;letter-spacing:.5px;
+    cursor:pointer;border:none;transition:.4s;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-3px);box-shadow:0 16px 34px rgba(46,155,145,.3)}
+  .btn-text{color:var(--ink);position:relative;padding:1rem 0}
+  .btn-text::after{content:"";position:absolute;left:0;bottom:.7rem;width:100%;height:1px;background:var(--ink);transform:scaleX(1);transform-origin:right;transition:.4s}
+  .btn-text:hover{color:var(--accent)}
+  .btn-text:hover::after{transform:scaleX(0);transform-origin:left}
+  .hero-visual{position:relative;aspect-ratio:5/4;opacity:0;animation:fade 1.2s 2.9s forwards}
+  .hero-visual .frame{position:absolute;inset:16px;border:1px solid var(--accent);z-index:3;pointer-events:none}
+  .hero-visual .ph{position:absolute;inset:0;overflow:hidden}
+  .hero-visual .ph img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
+  @keyframes kb{0%{transform:scale(1.05)}100%{transform:scale(1.14)}}
+  .hero-visual .tag{position:absolute;bottom:0;left:0;z-index:4;background:var(--paper);padding:.7rem 1.2rem;
+    font-family:var(--disp);font-style:italic;font-size:1.05rem;color:var(--accent)}
+
+  /* stats band */
+  .statband{border-block:1px solid var(--line);max-width:1280px;margin:0 auto}
+  .statband-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .statband .st{padding:2.4rem 1rem;text-align:center;border-right:1px solid var(--line)}
+  .statband .st:last-child{border-right:none}
+  .statband .num{font-family:var(--disp);font-size:2.4rem;font-weight:600;line-height:1;color:var(--accent)}
+  .statband .lbl{font-size:.82rem;color:var(--ink-soft);letter-spacing:.5px;margin-top:.4rem}
+
+  /* ===================================================================
+     SECTIONS
+  =================================================================== */
+  section{padding:6.5rem clamp(1.2rem,5vw,4.5rem);max-width:1280px;margin:0 auto;position:relative}
+  .sec-head{max-width:760px;margin-bottom:3.6rem}
+  h2{font-family:var(--serif);font-size:clamp(2.1rem,5vw,3.6rem);font-weight:700;letter-spacing:-1.2px;line-height:1.08;margin-bottom:1.1rem}
+  h2 .em{font-family:var(--disp);font-style:italic;color:var(--accent);font-weight:500}
+  .sec-head p{color:var(--ink-soft);font-size:1.1rem;max-width:580px}
+  .reveal{opacity:0;transform:translateY(46px);transition:.9s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* rooms */
+  .rooms{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,3vw,2.6rem)}
+  .room{background:var(--card);border:1px solid var(--line);overflow:hidden;transition:.45s}
+  .room:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(30,42,44,.12)}
+  .room-img{position:relative;aspect-ratio:3/2;overflow:hidden}
+  .room-img img{width:100%;height:100%;object-fit:cover;transition:1s cubic-bezier(.16,1,.3,1)}
+  .room:hover .room-img img{transform:scale(1.06)}
+  .room-img .price{position:absolute;top:14px;right:14px;background:var(--paper);color:var(--accent);
+    font-family:var(--disp);font-weight:600;font-size:.92rem;padding:.4rem .9rem}
+  .room-body{padding:1.8rem 1.8rem 2rem}
+  .room-body h3{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
+  .room-body p{color:var(--ink-soft);font-size:.98rem;margin-bottom:1.1rem}
+  .room-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+  .room-tags span{font-size:.78rem;letter-spacing:.3px;color:var(--accent-deep);background:rgba(46,155,145,.1);
+    border:1px solid rgba(46,155,145,.2);padding:.28rem .7rem;border-radius:30px}
+
+  /* amenities — editorial list */
+  .svc{display:grid;grid-template-columns:80px 1fr auto;gap:2rem;align-items:baseline;
+    padding:2.1rem 0;border-top:1px solid var(--line);transition:.4s}
+  .svc:last-child{border-bottom:1px solid var(--line)}
+  .svc .idx{font-family:var(--disp);font-style:italic;font-size:1.3rem;color:var(--accent)}
+  .svc h3{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;letter-spacing:-.5px;transition:.4s}
+  .svc p{color:var(--ink-soft);font-size:.98rem;margin-top:.4rem;max-width:560px}
+  .svc .arrow{font-size:1.3rem;color:var(--ink-soft);transition:.4s}
+  .svc:hover{padding-left:1.4rem}
+  .svc:hover h3{color:var(--accent)}
+  .svc:hover .arrow{color:var(--accent);transform:translateX(8px)}
+
+  /* about split (breakfast) */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .split-visual{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+  .split-visual .frame{position:absolute;inset:18px;border:1px solid var(--accent);z-index:2;pointer-events:none}
+  .split-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scale(1.06);transition:1.3s cubic-bezier(.16,1,.3,1)}
+  .split-visual.in img{transform:scale(1)}
+  .split-visual .cap{position:absolute;bottom:0;left:0;z-index:3;background:var(--paper);padding:.7rem 1.1rem}
+  .split-visual .cap small{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft)}
+  .split-visual .cap strong{font-family:var(--disp);font-style:italic;font-size:1.4rem;display:block;font-weight:500;color:var(--accent)}
+  .split h2{text-align:left}
+  .split .feat{display:flex;gap:1.2rem;margin-bottom:1.5rem;align-items:flex-start}
+  .split .feat .n{font-family:var(--disp);font-style:italic;font-size:1.3rem;color:var(--accent);flex-shrink:0;width:34px}
+  .split .feat h4{font-family:var(--serif);font-size:1.16rem;font-weight:600;margin-bottom:.2rem}
+  .split .feat p{color:var(--ink-soft);font-size:.96rem}
+
+  /* gallery (real photos + lightbox) */
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .g-item{position:relative;overflow:hidden;cursor:pointer;background:var(--paper-2)}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:.7s cubic-bezier(.16,1,.3,1)}
+  .g-item::after{content:"⤢";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(46,155,145,.22);color:#fff;font-size:1.6rem;opacity:0;transition:.4s}
+  .g-item:hover::after{opacity:1}
+  .g-item:hover img{transform:scale(1.07)}
+  .g-item.big{grid-column:span 3;grid-row:span 2;aspect-ratio:auto}
+  .g-item.tall{grid-column:span 2;grid-row:span 2}
+  .g-item.wide{grid-column:span 2}
+  .g-item:not(.big):not(.tall){aspect-ratio:4/3}
+  @media(max-width:880px){.gallery{grid-template-columns:repeat(2,1fr)}
+    .g-item.big,.g-item.tall,.g-item.wide{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
+
+  /* lightbox (ღია frosted) */
+  .lightbox{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;
+    background:rgba(252,251,247,.94);backdrop-filter:blur(8px);padding:4vw}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:92vw;max-height:88vh;box-shadow:0 30px 80px rgba(30,42,44,.3);border:6px solid #fff}
+  .lightbox .lb-close{position:absolute;top:24px;right:30px;font-size:2.4rem;color:var(--ink);cursor:pointer;line-height:1}
+  .lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:2.6rem;color:var(--ink);cursor:pointer;
+    user-select:none;padding:0 1rem;opacity:.6;transition:.3s}
+  .lightbox .lb-nav:hover{opacity:1;color:var(--accent)}
+  .lightbox .lb-prev{left:1vw}.lightbox .lb-next{right:1vw}
+
+  /* quote */
+  .quote{text-align:center;max-width:920px;margin:0 auto}
+  .quote .stars{color:var(--gold);letter-spacing:5px;font-size:1.1rem;margin-bottom:1.4rem}
+  .quote blockquote{font-family:var(--serif);font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:500;line-height:1.38;letter-spacing:-.5px}
+  .quote blockquote .em{font-family:var(--disp);font-style:italic;color:var(--accent)}
+  .quote .author{margin-top:2.2rem;display:flex;flex-direction:column;gap:.2rem;align-items:center}
+  .quote .author strong{font-family:var(--serif);font-weight:600}
+  .quote .author small{color:var(--ink-soft);letter-spacing:.5px}
+
+  /* booking CTA + contact (ღია) */
+  .cta-card{background:linear-gradient(150deg,#EAF5F3,#F4F1E9);border:1px solid var(--line);
+    padding:clamp(2.6rem,6vw,4.5rem);display:grid;grid-template-columns:1.3fr .7fr;gap:2.5rem;align-items:center;
+    position:relative;overflow:hidden;margin-bottom:3rem}
+  .cta-card::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border:1px solid var(--accent);opacity:.25;border-radius:50%}
+  .cta-card h2{text-align:left;position:relative;z-index:2;margin-bottom:.6rem}
+  .cta-card p{color:var(--ink-soft);position:relative;z-index:2}
+  .cta-card .ca{position:relative;z-index:2;display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+  .cta-card .phone{font-family:var(--disp);font-weight:600;font-size:1.5rem;color:var(--accent-deep);text-decoration:none}
+  .cta-card .phone:hover{color:var(--accent)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
+  .info-list{display:flex;flex-direction:column;gap:.9rem}
+  .info-row{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);padding:.9rem 1.1rem}
+  .info-row a{text-decoration:none}.info-row a:hover{color:var(--accent)}
+  .info-row .ic{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;font-size:1.05rem;
+    background:rgba(46,155,145,.1);color:var(--accent-deep)}
+  .map{overflow:hidden;border:1px solid var(--line);min-height:300px}
+  .map iframe{width:100%;height:100%;min-height:300px;border:0;display:block;filter:saturate(1.05)}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:4rem clamp(1.2rem,5vw,4.5rem) 2rem;max-width:1280px;margin:0 auto}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+  .foot-grid .logo{margin-bottom:1rem}
+  .foot-grid>div>p{color:var(--ink-soft);max-width:320px}
+  .foot-col h5{font-family:var(--serif);font-weight:600;margin-bottom:1.1rem;font-size:1rem}
+  .foot-col a{display:block;color:var(--ink-soft);text-decoration:none;margin-bottom:.6rem;transition:.3s;font-size:.95rem}
+  .foot-col a:hover{color:var(--accent);padding-left:5px}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:2rem;text-align:center;color:var(--ink-soft);font-size:.88rem;letter-spacing:.4px}
+
+  @media(max-width:880px){
+    .hero-grid,.split,.cta-card,.foot-grid,.contact-grid,.rooms{grid-template-columns:1fr;gap:2.5rem}
+    .hero-visual{order:-1;aspect-ratio:4/3}
+    .statband-in{grid-template-columns:1fr 1fr}
+    .statband .st:nth-child(2){border-right:none}
+    .statband .st:nth-child(1),.statband .st:nth-child(2){border-bottom:1px solid var(--line)}
+    .svc{grid-template-columns:40px 1fr;gap:1rem}.svc .arrow{display:none}
+    .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:78%;background:var(--paper);
+      flex-direction:column;justify-content:center;padding:2rem;transition:.45s;box-shadow:-12px 0 50px rgba(30,42,44,.14);z-index:99;gap:1.8rem}
+    .nav-links.open{right:0}
+    .burger{display:flex;z-index:100}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .mask>span,.hero-text>p,.hero-btns,.hero-visual{opacity:1;transform:none}
+    #intro{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="intro-card">
+    <div class="dia"></div>
+    <div class="w">STAY</div>
+    <div class="sub">Boutique Hotel · Tbilisi · Dal 2018</div>
+  </div>
+  <span class="intro-skip" id="introSkip">გამოტოვება</span>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <a class="logo" href="#top"><span class="dia"></span>STAY <small>Boutique</small></a>
+  <div class="nav-links" id="navlinks">
+    <a href="#rooms">ოთახები</a>
+    <a href="#amenities">კომფორტი</a>
+    <a href="#gallery">გალერეა</a>
+    <a href="#reviews">შეფასებები</a>
+    <a href="#book" class="nav-cta">დაჯავშნა</a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="top">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Boutique Hotel · ძველი თბილისი</span>
+      <h1>
+        <span class="mask"><span>მყუდრო სახლი</span></span>
+        <span class="mask"><span>ქალაქის <i class="em">ისტორიულ</i></span></span>
+        <span class="mask"><span>გულში</span></span>
+      </h1>
+      <p>Stay Boutique Hotel — სახლური საუზმე, ბუხრიანი ოთახები და მშვიდი ეზო ძველი თბილისის წყნარ ქუჩაზე, რუსთაველის მეტროდან სულ 3 წუთში.</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn btn-primary">მაგიდის დაჯავშნა</a>
+        <a href="#rooms" class="btn btn-text">ოთახების ნახვა →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame"></div>
+      <div class="ph"><img src="photos/background.jpg" alt="Stay Boutique Hotel — ბუხრიანი ოთახი"></div>
+      <span class="tag">Since 2018</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STATS BAND ===== -->
+<div class="statband"><div class="statband-in">
+  <div class="st"><div class="num">4.9★</div><div class="lbl">150+ შეფასება</div></div>
+  <div class="st"><div class="num">2018</div><div class="lbl">დაარსების წელი</div></div>
+  <div class="st"><div class="num">3 წთ</div><div class="lbl">რუსთაველის მეტრომდე</div></div>
+  <div class="st"><div class="num">151₾</div><div class="lbl">ღამე-დან</div></div>
+</div></div>
+
+<!-- ===== ROOMS ===== -->
+<section id="rooms">
+  <div class="sec-head reveal">
+    <span class="eyebrow">ჩვენი ოთახები</span>
+    <h2>ოთახები, რომლებშიც <span class="em">სიმყუდროვე</span> ცხოვრობს</h2>
+    <p>ორი ხელწერა — ტერასიანი სუიტი და ბუხრიანი სტანდარტი, ორივე ნათელი, მყუდრო და სუფთა.</p>
+  </div>
+  <div class="rooms">
+    <div class="room reveal">
+      <div class="room-img"><span class="price">151₾-დან</span><img src="photos/photo2.jpg" alt="Suite With Terrace — ტერასიანი სუიტი"></div>
+      <div class="room-body">
+        <h3>Suite With Terrace</h3>
+        <p>ფართო სუიტი პირადი ტერასით — იდეალური დილის ყავისა და მშვიდი საღამოსთვის ღია ცის ქვეშ.</p>
+        <div class="room-tags"><span>🌿 ტერასა</span><span>☀️ ნათელი</span><span>👥 2–3 სტუმარი</span></div>
+      </div>
+    </div>
+    <div class="room reveal">
+      <div class="room-img"><span class="price">151₾-დან</span><img src="photos/background.jpg" alt="Standard Room With Fireplace & Balcony — ბუხრიანი ოთახი"></div>
+      <div class="room-body">
+        <h3>Standard Room · Fireplace &amp; Balcony</h3>
+        <p>მყუდრო ოთახი მოქმედი მარმარილოს ბუხრითა და პირადი აივნით — ნამდვილი თბილისური სითბო.</p>
+        <div class="room-tags"><span>🔥 ბუხარი</span><span>🪟 აივანი</span><span>🛏️ ორადგილიანი</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AMENITIES ===== -->
+<section id="amenities">
+  <div class="sec-head reveal">
+    <span class="eyebrow">კომფორტი</span>
+    <h2>ყველაფერი, რაც <span class="em">მშვიდ</span> სტუმრობას სჭირდება</h2>
+  </div>
+  <div class="svc reveal"><div class="idx">01</div><div><h3>სახლური საუზმე-ბუფეტი</h3><p>უხვი, სახლში მომზადებული საუზმე — ჩვენი სტუმრების საყვარელი დეტალი.</p></div><div class="arrow">→</div></div>
+  <div class="svc reveal"><div class="idx">02</div><div><h3>უფასო სწრაფი Wi-Fi</h3><p>მაღალსიჩქარიანი ინტერნეტი მთელ სასტუმროში.</p></div><div class="arrow">→</div></div>
+  <div class="svc reveal"><div class="idx">03</div><div><h3>აეროპორტის ტრანსფერი</h3><p>შეგხვდებით და გაგაცილებთ — მგზავრობა უპრობლემოდ.</p></div><div class="arrow">→</div></div>
+  <div class="svc reveal"><div class="idx">04</div><div><h3>კონდიციონერი &amp; სამრეცხაო</h3><p>სრული კლიმატ-კონტროლი და პროფესიული სამრეცხაო სერვისი.</p></div><div class="arrow">→</div></div>
+  <div class="svc reveal"><div class="idx">05</div><div><h3>24-საათიანი მიღება</h3><p>ოჯახური, ბავშვებისთვის მეგობრული გარემო — დღე და ღამე.</p></div><div class="arrow">→</div></div>
+  <div class="svc reveal"><div class="idx">06</div><div><h3>პარკინგი &amp; ბარი-რესტორანი</h3><p>ადგილზე პარკინგი (შეზღუდული) და მყუდრო ბარი-რესტორანი.</p></div><div class="arrow">→</div></div>
+</section>
+
+<!-- ===== ABOUT / BREAKFAST ===== -->
+<section id="about">
+  <div class="split">
+    <div class="split-visual reveal">
+      <div class="frame"></div>
+      <img src="photos/about_us.jpg" alt="Stay Boutique Hotel — სახლური საუზმე">
+      <div class="cap"><small>ჩვენი ხელწერა</small><strong>სახლური საუზმე</strong></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">ჩვენ შესახებ</span>
+      <h2>ბუტიკ-სასტუმრო <span class="em">სახლის</span> სითბოთი</h2>
+      <p style="color:var(--ink-soft);margin-bottom:1.8rem">2018 წლიდან ვმასპინძლობთ სტუმრებს ძველი თბილისის წყნარ, ისტორიულ ქუჩაზე — ძმები კაკაბაძეების 26-ში, რუსთაველის გამზირიდან ხელის გაწვდენაზე.</p>
+      <div class="feat"><div class="n">A</div><div><h4>სახლური საუზმე</h4><p>ყოველ დილით ახალი, ხელით მომზადებული ბუფეტი — ნამცხვრები, ხილი, ყველი და მეტი.</p></div></div>
+      <div class="feat"><div class="n">B</div><div><h4>იდეალური მდებარეობა</h4><p>წყნარი ეზო ხმაურისგან მოშორებით, 3 წუთი მეტრომდე, ძველი ქალაქი ფეხით.</p></div></div>
+      <div class="feat"><div class="n">C</div><div><h4>გულითადი მასპინძლობა</h4><p>ოჯახური გარემო, 24/7 მიღება და სტუმარზე მორგებული მომსახურება.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="sec-head reveal">
+    <span class="eyebrow">გალერეა</span>
+    <h2>ერთი <span class="em">შეხედვით</span></h2>
+    <p>ოთახები, ეზო და სახლური საუზმე — დააჭირე ფოტოს გასადიდებლად.</p>
+  </div>
+  <div class="gallery reveal" id="gallery-grid">
+    <div class="g-item big"><img src="photos/background.jpg" alt="ბუხრიანი ოთახი"></div>
+    <div class="g-item"><img src="photos/photo1.jpg" alt="შიდა ეზო"></div>
+    <div class="g-item"><img src="photos/photo2.jpg" alt="ტერასა"></div>
+    <div class="g-item tall"><img src="photos/about_us.jpg" alt="საუზმის ბუფეტი"></div>
+    <div class="g-item"><img src="photos/photo3.jpg" alt="სახლური ნამცხვარი"></div>
+    <div class="g-item"><img src="photos/photo4.jpg" alt="ყველის ასორტი"></div>
+    <div class="g-item wide"><img src="photos/phtoto5.jpg" alt="საუზმის სუფრა"></div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="quote reveal">
+    <div class="stars">★★★★★</div>
+    <blockquote>„ულამაზესი სახლური საუზმე, <span class="em">გულითადი მასპინძლები</span> და მშვიდი, ცენტრალური მდებარეობა. ნამდვილი სახლი თბილისში — აუცილებლად დავბრუნდებით.”</blockquote>
+    <div class="author"><strong>Harvey</strong><small>სტუმარი · 4.9★ საშუალო (150+ შეფასება)</small></div>
+  </div>
+</section>
+
+<!-- ===== BOOKING + CONTACT ===== -->
+<section id="book">
+  <div class="cta-card reveal">
+    <div>
+      <h2>დაჯავშნე შენი <span class="em">სტუმრობა</span></h2>
+      <p>ჩექ-ინი 14:00 · ჩექ-აუთი 12:00 · ღამე 151₾-დან. დაგვირეკე ან მოგვწერე Facebook-ზე.</p>
+    </div>
+    <div class="ca">
+      <a href="tel:+995322907646" class="btn btn-primary">📞 დარეკვა</a>
+      <a href="tel:+995322907646" class="phone">032 290 76 46</a>
+    </div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="info-list">
+      <div class="info-row"><span class="ic">⌖</span><span>ძმები კაკაბაძეების ქ. 26, თბილისი, 0108</span></div>
+      <div class="info-row"><span class="ic">✆</span><a href="tel:+995322907646">032 290 76 46</a></div>
+      <div class="info-row"><span class="ic">🕑</span><span>ჩექ-ინი 14:00 · ჩექ-აუთი 12:00 · 24/7 მიღება</span></div>
+      <div class="info-row"><span class="ic">📘</span><a href="https://www.facebook.com/Boutiquestay/" target="_blank" rel="noopener">Stay Boutique Hotel — Facebook</a></div>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Dzmebi%20Kakabadze%20Street%2026%2C%20Tbilisi&z=16&output=embed"
+        title="Stay Boutique Hotel — რუკა"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#top"><span class="dia"></span>STAY <small>Boutique</small></a>
+      <p>მყუდრო ბუტიკ-სასტუმრო ძველი თბილისის ისტორიულ ცენტრში. სახლური საუზმე · ბუხრიანი ოთახები · გულითადი მასპინძლობა. Dal 2018.</p>
+    </div>
+    <div class="foot-col"><h5>ნავიგაცია</h5><a href="#rooms">ოთახები</a><a href="#amenities">კომფორტი</a><a href="#gallery">გალერეა</a><a href="#book">დაჯავშნა</a></div>
+    <div class="foot-col"><h5>კონტაქტი</h5><a href="tel:+995322907646">032 290 76 46</a><a href="#book">ძმები კაკაბაძეების 26</a><a href="https://www.facebook.com/Boutiquestay/" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <div class="foot-bottom">© 2026 Stay Boutique Hotel — ყველა უფლება დაცულია · Dal 2018</div>
+</footer>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <span class="lb-close" id="lbClose">×</span>
+  <span class="lb-nav lb-prev" id="lbPrev">‹</span>
+  <img id="lbImg" src="" alt="">
+  <span class="lb-nav lb-next" id="lbNext">›</span>
+</div>
+
+<script>
+  /* ===== INTRO ===== */
+  (function(){
+    const intro=document.getElementById('intro');
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function endIntro(){
+      if(!intro||intro.classList.contains('done'))return;
+      intro.classList.add('done');
+      document.documentElement.classList.remove('intro-lock');
+    }
+    if(reduce){endIntro();return;}
+    document.documentElement.classList.add('intro-lock');
+    setTimeout(endIntro,2900);
+    document.getElementById('introSkip').addEventListener('click',endIntro);
+    intro.addEventListener('click',endIntro);
+  })();
+
+  /* ===== NAV + BURGER ===== */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  /* ===== REVEAL ===== */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.15});
+  document.querySelectorAll('.reveal,.split-visual').forEach((el,i)=>{el.style.transitionDelay=(i%4*.08)+'s';io.observe(el)});
+
+  /* ===== GALLERY LIGHTBOX ===== */
+  (function(){
+    const imgs=[...document.querySelectorAll('#gallery-grid img')];
+    const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg');
+    let idx=0;
+    function open(i){idx=i;lbImg.src=imgs[i].src;lbImg.alt=imgs[i].alt;lb.classList.add('open');}
+    function close(){lb.classList.remove('open');}
+    function go(d){idx=(idx+d+imgs.length)%imgs.length;lbImg.src=imgs[idx].src;lbImg.alt=imgs[idx].alt;}
+    imgs.forEach((im,i)=>im.parentElement.addEventListener('click',()=>open(i)));
+    document.getElementById('lbClose').onclick=close;
+    document.getElementById('lbPrev').onclick=e=>{e.stopPropagation();go(-1)};
+    document.getElementById('lbNext').onclick=e=>{e.stopPropagation();go(1)};
+    lb.addEventListener('click',e=>{if(e.target===lb)close()});
+    addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+      if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)});
+  })();
+</script>
+</body>
+</html>

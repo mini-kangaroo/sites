@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — 9 ვებსაიტი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0C0D12;--bg2:#15171F;--card:#171A23;--line:#262A36;--txt:#F2F1F7;--dim:#9AA0B2;
+    --g:linear-gradient(120deg,#7C5CFC,#FF5C8A 50%,#22D3EE);--sans:"Noto Sans Georgian",sans-serif;--disp:"Sora",sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);background:var(--bg);color:var(--txt);line-height:1.6;min-height:100vh;
+    background-image:radial-gradient(circle at 15% 0,rgba(124,92,252,.16),transparent 45%),radial-gradient(circle at 85% 100%,rgba(34,211,238,.12),transparent 45%)}
+  .wrap{max-width:1100px;margin:0 auto;padding:clamp(2.5rem,7vw,5rem) clamp(1.2rem,5vw,2.5rem)}
+  .top{text-align:center;margin-bottom:3.5rem}
+  .pill{display:inline-block;border:1px solid var(--line);background:var(--bg2);padding:.4rem 1rem;border-radius:30px;
+    font-size:.8rem;font-weight:600;color:var(--dim);margin-bottom:1.4rem}
+  .pill .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:#46E08A;box-shadow:0 0 8px #46E08A;margin-right:.4rem;animation:blink 1.6s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-1.5px;line-height:1.05}
+  h1 .g{background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:flow 5s linear infinite}
+  @keyframes flow{to{background-position:200% center}}
+  .top p{color:var(--dim);margin-top:1rem;font-size:1.05rem}
+  .cat{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.82rem;color:var(--dim);
+    margin:2.4rem 0 1.1rem;display:flex;align-items:center;gap:.8rem}
+  .cat::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem}
+  a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:1.5rem;transition:.3s;position:relative;overflow:hidden}
+  a.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:.4s}
+  a.card:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+  a.card:hover::before{transform:scaleX(1)}
+  .card .em{font-size:1.7rem}
+  .card h3{font-family:var(--disp);font-weight:700;font-size:1.25rem;margin:.7rem 0 .2rem}
+  .card small{color:var(--dim);font-size:.9rem}
+  .card .go{margin-top:.9rem;font-weight:700;font-size:.9rem;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  footer{text-align:center;color:var(--dim);font-size:.85rem;margin-top:3.5rem;border-top:1px solid var(--line);padding-top:1.6rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pill"><span class="d"></span>ცოცხალი · trycloudflare</span>
+    <h1>9 <span class="g">ვებსაიტი</span></h1>
+    <p>რესტორნები, სასტუმროები და სილამაზის სალონები — ერთ ადგილზე. დააჭირე ნებისმიერს.</p>
+  </div>
+
+  <div class="cat">🍽️ რესტორნები</div>
+  <div class="grid">
+    <a class="card" href="Van ghogi/"><div class="em">🎨</div><h3>Van Goghi</h3><small>European & Georgian fusion</small><div class="go">ნახვა →</div></a>
+    <a class="card" href="Giorgobistve/"><div class="em">🌿</div><h3>Giorgobistve</h3><small>ქართული · ბაღი & დარბაზი</small><div class="go">ნახვა →</div></a>
+    <a class="card" href="Vera House Restaurant/"><div class="em">🏛️</div><h3>Vera House</h3><small>სახლი ვერაზე · ქართული</small><div class="go">ნახვა →</div></a>
+    <a class="card" href="Vera Italiana Restaurant/"><div class="em">🍝</div><h3>Vera Italiana</h3><small>Authentic Italian · Dal 2021</small><div class="go">ნახვა →</div></a>
+  </div>
+
+  <div class="cat">🛎️ სასტუმროები</div>
+  <div class="grid">
+    <a class="card" href="capsule_hotel/"><div class="em">🛸</div><h3>Capsule Hotel</h3><small>Happy Lounge · RGB pods</small><div class="go">ნახვა →</div></a>
+    <a class="card" href="Boutique Hotel/"><div class="em">🤍</div><h3>Stay Boutique Hotel</h3><small>ბუტიკ-სასტუმრო · Dal 2018</small><div class="go">ნახვა →</div></a>
+  </div>
+
+  <div class="cat">💈 სილამაზის სალონები</div>
+  <div class="grid">
+    <a class="card" href="the loft salon/"><div class="em">✂️</div><h3>The LOFT</h3><small>Barber & beauty · B&W</small><div class="go">ნახვა →</div></a>
+    <a class="card" href="Barnovi Line salon/"><div class="em">💇‍♀️</div><h3>Barnovi Line</h3><small>Coloristics · Undertone</small><div class="go">ნახვა →</div></a>
+    <a class="card" href="beauty salon loro/"><div class="em">💅</div><h3>LORO</h3><small>Beauty salon · Vake</small><div class="go">ნახვა →</div></a>
+  </div>
+
+  <footer>© 2026 · ცოცხალია სანამ ლოკალური სერვერი + tunnel მუშაობს</footer>
+</div>
+</body>
+</html>

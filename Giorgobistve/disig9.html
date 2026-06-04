@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>გიორგობისთვე — Giorgobistve | ქართული სამზარეულო, ბაღი და დარბაზი · თბილისი</title>
+<meta name="description" content="გიორგობისთვე (Giorgobistve) — ადგილი ნელი ვახშმებისა და გრძელი საუბრებისთვის. ქართული სამზარეულო, ღვინო და მყუდრო ეზო ძველი თბილისის გულში, ზანდუკელის 17.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Noto+Serif+Georgian:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================================================================
+     Giorgobistve — ფერთა პალიტრა (ლოგოს teal + ეზოს თბილი ტონები)
+  =================================================================== */
+  :root{
+    --forest:#1E3A34;       /* ღრმა მწვანე — მუქი სექციები / ფარდა */
+    --forest-2:#2A4D45;     /* ოდნავ ღია მწვანე */
+    --teal:#2E8C82;         /* ლოგოს teal — მთავარი აქცენტი */
+    --teal-2:#3FA89B;       /* ღია teal — hover */
+    --teal-soft:#7FCFC4;    /* ნაზი teal — მუქ ფონზე */
+    --terra:#B5563C;        /* ტერაკოტა / აგური */
+    --mustard:#D9A93B;      /* მდოგვისფერი ყვითელი — სკამები/სანთელი */
+    --plum:#8A4A5A;         /* ქლიავისფერი აქცენტი */
+    --cream:#F6F0E2;        /* თბილი პერგამენტი — ფონი */
+    --cream-2:#EFE7D3;      /* ღია პერგამენტი */
+    --ink:#2A2A26;          /* ნახშირისფერი ტექსტი */
+    --ink-soft:#6B6357;     /* თბილი ნაცრისფერ-ყავისფერი */
+
+    --serif:"Noto Serif Georgian",Georgia,serif;
+    --sans:"Noto Sans Georgian",sans-serif;
+    --disp:"Playfair Display",serif;
+    --word:"Cormorant Garamond",Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.intro-lock{overflow:hidden;height:100%}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x:hidden;
+    line-height:1.6;
+    background-image:radial-gradient(rgba(46,140,130,.05) 1px,transparent 1px);
+    background-size:7px 7px}
+  ::selection{background:var(--teal);color:#fff}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ===================================================================
+     INTRO — ფარდის გახსნა (≈1 წმ მოძრაობა + ლოგო)
+  =================================================================== */
+  #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;animation:introHide .01s linear forwards 2.7s}
+  #intro.done{display:none!important}
+  @keyframes introHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+  /* ფარდის ორი ნახევარი — ღრმა მწვანე ხავერდი ნაკეცებით */
+  .curtain{position:absolute;top:-2%;bottom:-2%;width:51%;z-index:2;will-change:transform;
+    background:
+      repeating-linear-gradient(90deg,rgba(0,0,0,.20) 0 16px,rgba(255,255,255,.04) 16px 34px),
+      linear-gradient(180deg,#173029,#1E3A34 48%,#122620);
+    box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
+  .curtain.left{left:0;animation:partL 2.7s cubic-bezier(.76,0,.24,1) forwards}
+  .curtain.right{right:0;animation:partR 2.7s cubic-bezier(.76,0,.24,1) forwards}
+  /* მდოგვისფერი/ბრინჯაოს ნაკერი ფარდის შიდა კიდეზე */
+  .curtain.left::after,.curtain.right::after{content:"";position:absolute;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--mustard),#b98a25);
+    box-shadow:0 0 24px var(--mustard),0 0 60px rgba(217,169,59,.45)}
+  .curtain.left::after{right:0}
+  .curtain.right::after{left:0}
+  @keyframes partL{0%,46%{transform:translateX(0)}100%{transform:translateX(-101%)}}
+  @keyframes partR{0%,46%{transform:translateX(0)}100%{transform:translateX(101%)}}
+
+  /* ცენტრალური ლოგო — თეთრ ფირფიტაზე, ბოტანიკური სპრიგით */
+  .intro-logo{position:relative;z-index:5;width:min(58vw,300px);border-radius:22px;background:#fff;
+    padding:22px 26px;box-shadow:0 0 0 1px rgba(217,169,59,.35),0 30px 80px rgba(0,0,0,.5),
+    0 0 70px rgba(46,140,130,.3);animation:logoReveal 2.7s ease forwards}
+  .intro-sprig{position:absolute;z-index:5;color:var(--teal-soft);width:54px;
+    margin-bottom:210px;animation:sprigTop 2.7s ease forwards}
+  .intro-skip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:6;
+    color:rgba(246,240,226,.6);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;
+    cursor:pointer;animation:skipFade 1s ease 1.2s both}
+  @keyframes skipFade{from{opacity:0}to{opacity:1}}
+  @keyframes logoReveal{
+    0%{opacity:0;transform:scale(.84) translateY(12px);filter:blur(9px)}
+    16%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+    44%{opacity:1;transform:scale(1.01)}
+    64%{opacity:0;transform:scale(1.12);filter:blur(5px)}
+    100%{opacity:0}
+  }
+  @keyframes sprigTop{0%{opacity:0}20%{opacity:.9}55%{opacity:.9}70%{opacity:0}100%{opacity:0}}
+
+  /* ===================================================================
+     NAV
+  =================================================================== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;
+    align-items:center;padding:1.25rem clamp(1.1rem,5vw,4rem);transition:.4s}
+  nav.scrolled{background:rgba(30,58,52,.86);backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(217,169,59,.18),0 10px 30px rgba(0,0,0,.22);
+    padding-top:.8rem;padding-bottom:.8rem}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+  .brand-logo{height:52px;width:188px;max-width:54vw;object-fit:cover;object-position:center;border-radius:9px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  @media(max-width:560px){.brand-logo{width:150px;height:40px}}
+  .brand .word{font-family:var(--serif);font-weight:700;font-size:1.4rem;letter-spacing:.3px;
+    color:#fff;line-height:1}
+  nav:not(.scrolled) .brand .word{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+
+  .nav-links{display:flex;gap:2rem;align-items:center}
+  .nav-links a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500;
+    position:relative;transition:.3s;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+  .nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-5px;width:0;
+    height:2px;background:var(--mustard);transition:.3s}
+  .nav-links a:not(.nav-cta):hover{color:var(--mustard)}
+  .nav-links a:not(.nav-cta):hover::after{width:100%}
+  .nav-cta{background:var(--mustard);color:var(--forest)!important;padding:.62rem 1.5rem;
+    border-radius:30px;font-weight:700!important;text-shadow:none!important;
+    box-shadow:0 8px 22px rgba(217,169,59,.32)}
+  .nav-cta:hover{background:#e7bd55;transform:translateY(-2px)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+  .burger span{width:26px;height:2px;background:#fff;transition:.3s}
+
+  /* ===================================================================
+     HERO — ეზოს ფოტო + ცვივა ფოთლები
+  =================================================================== */
+  header{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+    position:relative;overflow:hidden;padding:8rem clamp(1.1rem,5vw,4rem) 6rem;color:#fff}
+  .hero-bg{position:absolute;inset:0;z-index:0;
+    background:url('photos/background.jpg') center/cover no-repeat;
+    animation:kenburns 24s ease-in-out infinite alternate}
+  @keyframes kenburns{0%{transform:scale(1.08)}100%{transform:scale(1.16) translate(1.2%,-1.2%)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 50% 42%,rgba(18,30,26,.25),rgba(18,30,26,.66) 78%),
+      linear-gradient(180deg,rgba(20,30,26,.68) 0%,rgba(20,30,26,.32) 32%,
+        rgba(20,30,26,.55) 70%,rgba(18,28,24,.92) 100%)}
+
+  /* ცვივა ფოთლები */
+  .leaves{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .leaf{position:absolute;top:-8vh;width:26px;color:var(--teal-soft);opacity:0;
+    animation:fall linear infinite}
+  .leaf:nth-child(1){left:8%;width:22px;color:var(--mustard);animation-duration:13s;animation-delay:0s}
+  .leaf:nth-child(2){left:24%;width:30px;color:var(--teal-soft);animation-duration:17s;animation-delay:3s}
+  .leaf:nth-child(3){left:42%;width:18px;color:var(--terra);animation-duration:15s;animation-delay:6s}
+  .leaf:nth-child(4){left:60%;width:28px;color:var(--mustard);animation-duration:19s;animation-delay:1.5s}
+  .leaf:nth-child(5){left:76%;width:20px;color:var(--teal-soft);animation-duration:14s;animation-delay:8s}
+  .leaf:nth-child(6){left:90%;width:24px;color:var(--terra);animation-duration:18s;animation-delay:4.5s}
+  @keyframes fall{
+    0%{opacity:0;transform:translateY(-8vh) translateX(0) rotate(0)}
+    8%{opacity:.55}
+    50%{transform:translateY(50vh) translateX(40px) rotate(180deg)}
+    92%{opacity:.55}
+    100%{opacity:0;transform:translateY(112vh) translateX(-20px) rotate(360deg)}
+  }
+
+  .hero-inner{position:relative;z-index:2;max-width:880px}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;font-weight:700;
+    letter-spacing:2.5px;text-transform:uppercase;color:var(--mustard);margin-bottom:1.5rem}
+  .eyebrow::before,.hero-inner .eyebrow::after{content:"";width:34px;height:1px;background:var(--mustard)}
+  h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.4rem);line-height:1.05;font-weight:800;
+    letter-spacing:-1.4px;margin-bottom:1.4rem;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+  h1 .em{font-family:var(--disp);font-style:italic;color:var(--teal-soft);font-weight:600}
+  h1 span{display:block;opacity:0;transform:translateY(28px);animation:rise .9s forwards}
+  h1 span:nth-child(1){animation-delay:1.75s}
+  h1 span:nth-child(2){animation-delay:1.9s}
+  .hero-inner p{font-size:1.18rem;color:rgba(246,240,226,.94);max-width:640px;margin:0 auto 2.3rem;
+    opacity:0;transform:translateY(28px);animation:rise .9s 2.1s forwards;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+    opacity:0;transform:translateY(28px);animation:rise .9s 2.25s forwards}
+  .btn{padding:.95rem 2rem;border-radius:34px;font-family:var(--sans);font-weight:600;
+    font-size:1rem;cursor:pointer;border:none;transition:.35s;text-decoration:none;
+    display:inline-flex;align-items:center;gap:.55rem}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-2);transform:translateY(-3px);
+    box-shadow:0 14px 34px rgba(46,140,130,.45)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(246,240,226,.5);
+    backdrop-filter:blur(4px)}
+  .btn-ghost:hover{background:#fff;color:var(--forest);transform:translateY(-3px)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .hero-inner .eyebrow{opacity:0;transform:translateY(20px);animation:rise .8s 1.6s forwards}
+
+  .hero-meta{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:center;margin-top:2.4rem;
+    opacity:0;transform:translateY(28px);animation:rise .9s 2.4s forwards}
+  .hero-meta span{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;
+    color:rgba(246,240,226,.92);font-weight:500}
+  .hero-meta b{color:var(--mustard);font-weight:700}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;
+    width:26px;height:42px;border:2px solid rgba(246,240,226,.5);border-radius:14px;
+    display:flex;justify-content:center;padding-top:7px;animation:rise 1s 2.7s both}
+  .scroll-hint::before{content:"";width:4px;height:8px;border-radius:3px;background:var(--mustard);
+    animation:scrolldot 1.8s ease-in-out infinite}
+  @keyframes scrolldot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+  /* ===================================================================
+     TICKER
+  =================================================================== */
+  .ticker{background:var(--forest);color:var(--cream);padding:1rem 0;overflow:hidden;
+    white-space:nowrap;transform:rotate(-1.4deg);margin:-1.4rem 0 0;width:112%;margin-left:-6%;
+    box-shadow:0 14px 40px rgba(30,58,52,.3);position:relative;z-index:5}
+  .ticker-track{display:inline-flex;gap:3rem;animation:scroll 28s linear infinite;
+    font-family:var(--disp);font-style:italic;font-size:1.35rem}
+  .ticker-track span{display:inline-flex;align-items:center;gap:3rem;color:var(--cream)}
+  .ticker-track span::after{content:"❧";color:var(--mustard);font-style:normal}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ===================================================================
+     SECTIONS — საერთო
+  =================================================================== */
+  section{padding:5.5rem clamp(1.1rem,5vw,4rem);max-width:1200px;margin:0 auto;position:relative}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 3.2rem}
+  .sec-head .eyebrow{justify-content:center;color:var(--teal)}
+  .sec-head .eyebrow::before,.sec-head .eyebrow::after{content:"";width:34px;height:1px;background:var(--teal)}
+  h2{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;
+    letter-spacing:-1px;line-height:1.12;margin-bottom:.9rem;color:var(--ink)}
+  h2 .em{font-family:var(--disp);font-style:italic;color:var(--teal);font-weight:600}
+  .sec-head p{color:var(--ink-soft);font-size:1.08rem}
+  .reveal{opacity:0;transform:translateY(38px);transition:.8s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===================================================================
+     HIGHLIGHTS — ბარათები
+  =================================================================== */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.6rem}
+  .card{background:#fff;border:1px solid rgba(46,140,130,.14);border-radius:24px;padding:2rem;
+    transition:.4s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--teal),var(--mustard));transform:scaleX(0);
+    transform-origin:left;transition:.4s}
+  .card:hover{transform:translateY(-9px);box-shadow:0 24px 50px rgba(30,58,52,.16);
+    border-color:transparent}
+  .card:hover::before{transform:scaleX(1)}
+  .card-ico{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;
+    justify-content:center;margin-bottom:1.3rem;font-size:1.7rem;
+    background:linear-gradient(135deg,var(--cream),var(--cream-2));
+    box-shadow:inset 0 0 0 1px rgba(46,140,130,.22)}
+  .card h3{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin-bottom:.55rem}
+  .card p{color:var(--ink-soft);font-size:.96rem}
+
+  /* ===================================================================
+     ABOUT — მუქი მწვანე სექცია + ქართული სუფრის ფოტო
+  =================================================================== */
+  .about{background:
+    radial-gradient(circle at 82% 8%,rgba(46,140,130,.4),transparent 55%),
+    linear-gradient(160deg,var(--forest),var(--forest-2));
+    color:var(--cream);max-width:none;margin:0;overflow:hidden}
+  .about-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;
+    gap:3.4rem;align-items:center;position:relative;z-index:2}
+  .about-img{position:relative;border-radius:26px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(217,169,59,.25)}
+  .about-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+  .about-img .tag{position:absolute;top:18px;left:18px;background:rgba(30,58,52,.8);
+    backdrop-filter:blur(6px);padding:.5rem 1rem;border-radius:30px;font-size:.82rem;font-weight:600;
+    color:var(--mustard);border:1px solid rgba(217,169,59,.3)}
+  .about h2{color:var(--cream)}
+  .about .eyebrow{color:var(--teal-soft)}
+  .about .eyebrow::before{background:var(--teal-soft)}
+  .about-text p{color:rgba(246,240,226,.86);font-size:1.05rem;margin-bottom:1.1rem}
+  .about-text p.lead{font-size:1.2rem;color:#fff;font-weight:500}
+  .about-info{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.6rem;
+    border-top:1px solid rgba(246,240,226,.16)}
+  .about-info span{display:inline-flex;align-items:center;gap:.55rem;font-size:.98rem}
+  .about-info b{color:var(--mustard)}
+  /* დეკორატიული ბოტანიკური სპრიგი ფონზე */
+  .sprig{position:absolute;width:240px;z-index:0;opacity:.12;color:var(--teal-soft)}
+  .sprig.s1{top:-30px;left:-40px;animation:sway 9s ease-in-out infinite}
+  .sprig.s2{bottom:-50px;right:-30px;transform:rotate(180deg);opacity:.09;animation:sway 11s ease-in-out infinite reverse}
+  @keyframes sway{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-4deg) translateY(10px)}}
+
+  /* ===================================================================
+     MENU — ფოტო-გალერეა (flex-wrap პლეისჰოლდერები)
+  =================================================================== */
+  .menu-sec{background:
+    radial-gradient(circle at 12% 0,rgba(217,169,59,.1),transparent 42%),
+    var(--cream-2)}
+  .menu-grid{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center}
+  .ph-card{flex:1 1 calc(25% - 1.4rem);min-width:230px;max-width:320px;
+    background:linear-gradient(160deg,#fff,var(--cream));
+    border:2px dashed rgba(46,140,130,.45);border-radius:22px;overflow:hidden;
+    transition:.4s;position:relative}
+  .ph-card:hover{transform:translateY(-8px);border-color:var(--teal);border-style:solid;
+    box-shadow:0 22px 46px rgba(30,58,52,.16)}
+  .ph-thumb{height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.5rem;background:
+      radial-gradient(circle at 50% 38%,rgba(46,140,130,.12),transparent 60%),
+      repeating-linear-gradient(45deg,rgba(217,169,59,.07) 0 12px,transparent 12px 24px)}
+  .ph-thumb .ico{font-size:2.2rem;filter:saturate(1.1)}
+  .ph-thumb .lens{font-size:1.1rem;opacity:.5}
+  .ph-body{padding:1rem 1.1rem 1.2rem;text-align:center}
+  .ph-body .ph-cap{font-family:var(--serif);font-weight:700;font-size:1.02rem;color:var(--ink);
+    margin-bottom:.2rem}
+  .ph-body small{color:var(--ink-soft);font-size:.85rem}
+  .menu-note{text-align:center;margin-top:2.4rem;color:var(--ink-soft);font-size:1rem}
+  .menu-note a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--teal)}
+
+  /* ===================================================================
+     REVIEWS
+  =================================================================== */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem}
+  .quote{background:#fff;border:1px solid rgba(46,140,130,.12);border-radius:24px;padding:2rem;
+    position:relative;transition:.4s}
+  .quote:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(30,58,52,.13)}
+  .quote .qm{font-family:var(--disp);font-size:3.4rem;line-height:.6;color:var(--teal);
+    margin-bottom:.6rem;opacity:.45}
+  .quote blockquote{font-size:1.02rem;color:var(--ink);margin-bottom:1.4rem}
+  .quote .stars-row{color:var(--mustard);letter-spacing:2px;margin-bottom:.8rem;font-size:.9rem}
+  .qa{display:flex;align-items:center;gap:.8rem}
+  .qa .av{width:46px;height:46px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--teal),var(--mustard))}
+  .qa strong{display:block;font-family:var(--serif);font-size:1rem}
+  .qa small{color:var(--ink-soft);font-size:.85rem}
+
+  /* ===================================================================
+     CONTACT / RESERVE
+  =================================================================== */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:2.6rem;align-items:stretch}
+  .info-list{display:flex;flex-direction:column;gap:1.1rem;margin:1.6rem 0 1.6rem}
+  .info-row{display:flex;align-items:center;gap:.9rem;font-size:1rem}
+  .info-row a{text-decoration:none}
+  .info-row a:hover{color:var(--teal)}
+  .info-row .ic{width:46px;height:46px;border-radius:14px;flex-shrink:0;display:flex;
+    align-items:center;justify-content:center;font-size:1.15rem;
+    background:linear-gradient(135deg,var(--cream),var(--cream-2));color:var(--teal);
+    box-shadow:inset 0 0 0 1px rgba(46,140,130,.22)}
+  .reserve-cta{display:inline-flex;align-items:center;gap:.55rem;margin-bottom:1.4rem}
+  form{display:flex;flex-direction:column;gap:.9rem}
+  .field{display:flex;flex-direction:column;gap:.35rem}
+  .field label{font-size:.85rem;font-weight:600;color:var(--ink-soft)}
+  .field input,.field textarea{font-family:var(--sans);font-size:1rem;padding:.85rem 1rem;
+    border:1.5px solid rgba(46,140,130,.2);border-radius:14px;background:#fff;color:var(--ink);
+    transition:.25s;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);
+    box-shadow:0 0 0 4px rgba(46,140,130,.14)}
+  .map{border-radius:24px;overflow:hidden;min-height:400px;border:1px solid rgba(46,140,130,.14);
+    box-shadow:0 18px 40px rgba(30,58,52,.14)}
+  .map iframe{width:100%;height:100%;min-height:400px;border:0;display:block;filter:saturate(1.05)}
+
+  /* ===================================================================
+     FOOTER
+  =================================================================== */
+  footer{background:var(--forest);color:var(--cream);padding:3.5rem clamp(1.1rem,5vw,4rem) 2rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.4rem;max-width:1200px;
+    margin:0 auto 2rem}
+  .foot-logo{background:#fff;border-radius:16px;padding:14px 18px;max-width:210px;margin-bottom:1rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .foot-grid > div > p{color:rgba(246,240,226,.66);font-size:.95rem;max-width:330px}
+  .foot-col h5{font-family:var(--serif);font-size:1.05rem;margin-bottom:.9rem;color:var(--mustard)}
+  .foot-col a{display:block;color:rgba(246,240,226,.72);text-decoration:none;font-size:.93rem;
+    margin-bottom:.5rem;transition:.25s}
+  .foot-col a:hover{color:#fff;padding-left:4px}
+  .socials{display:flex;gap:.7rem;margin-top:1.2rem}
+  .socials a{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;
+    justify-content:center;background:rgba(246,240,226,.08);border:1px solid rgba(246,240,226,.16);
+    transition:.3s}
+  .socials a:hover{background:var(--mustard);border-color:var(--mustard);transform:translateY(-3px)}
+  .socials svg{width:20px;height:20px;fill:var(--cream)}
+  .socials a:hover svg{fill:var(--forest)}
+  .foot-bottom{text-align:center;border-top:1px solid rgba(246,240,226,.14);padding-top:1.6rem;
+    color:rgba(246,240,226,.55);font-size:.86rem;max-width:1200px;margin:0 auto}
+  .foot-bottom .heart{color:var(--mustard)}
+
+  /* ===================================================================
+     RESPONSIVE
+  =================================================================== */
+  @media (max-width:980px){
+    .about-wrap,.contact-wrap{grid-template-columns:1fr;gap:2.4rem}
+    .about-img{order:-1;max-width:420px;margin:0 auto}
+    .ph-card{flex:1 1 calc(33.333% - 1.4rem)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);flex-direction:column;
+      justify-content:center;background:rgba(30,58,52,.97);backdrop-filter:blur(10px);
+      box-shadow:-10px 0 40px rgba(0,0,0,.4);transform:translateX(100%);transition:.4s;gap:1.6rem;padding:2rem}
+    .nav-links.open{transform:none}
+    .burger{display:flex;z-index:101}
+  }
+  @media (max-width:620px){
+    .ph-card{flex:1 1 calc(50% - 1.4rem);min-width:0}
+    .foot-grid{grid-template-columns:1fr}
+    .ticker-track{font-size:1.1rem}
+    .hero-meta{gap:1rem}
+    .intro-logo{width:78vw}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    h1 span,.hero-inner p,.hero-btns,.hero-meta,.hero-inner .eyebrow{opacity:1;transform:none}
+    #intro{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO: ფარდის გახსნა ===== -->
+<div id="intro">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <svg class="intro-sprig" viewBox="0 0 24 24" fill="currentColor"><path d="M12 23V7" stroke="currentColor" stroke-width="1.2"/><path d="M12 14c0-3 2-5 5-5 0 3-2 5-5 5Zm0-4c0-3-2-5-5-5 0 3 2 5 5 5Zm0-3c0-2 1.6-4 4.2-4 0 2.6-1.6 4-4.2 4Z"/></svg>
+  <img class="intro-logo" src="photos/giorgobistve_logo.jpg" alt="გიორგობისთვე — Giorgobistve">
+  <span class="intro-skip" id="introSkip">გამოტოვება</span>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <a href="#" class="brand" aria-label="გიორგობისთვე — Giorgobistve">
+    <img class="brand-logo" src="photos/giorgobistve_logo.jpg" alt="გიორგობისთვე — Giorgobistve">
+  </a>
+  <div class="nav-links" id="navlinks">
+    <a href="#menu">მენიუ</a>
+    <a href="#about">ჩვენ შესახებ</a>
+    <a href="#reviews">შეფასებები</a>
+    <a href="https://javshani.com/profile/giorgobistve" target="_blank" rel="noopener" class="nav-cta">დაჯავშნა</a>
+  </div>
+  <button class="burger" id="burger" aria-label="მენიუ"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header>
+  <div class="hero-bg"></div>
+  <div class="leaves">
+    <svg class="leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5C5 18 4.5 9 12 2.5c7.5 6.5 7 15.5 0 19Z"/></svg>
+    <svg class="leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5C5 18 4.5 9 12 2.5c7.5 6.5 7 15.5 0 19Z"/></svg>
+    <svg class="leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5C5 18 4.5 9 12 2.5c7.5 6.5 7 15.5 0 19Z"/></svg>
+    <svg class="leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5C5 18 4.5 9 12 2.5c7.5 6.5 7 15.5 0 19Z"/></svg>
+    <svg class="leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5C5 18 4.5 9 12 2.5c7.5 6.5 7 15.5 0 19Z"/></svg>
+    <svg class="leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5C5 18 4.5 9 12 2.5c7.5 6.5 7 15.5 0 19Z"/></svg>
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow">Garden &amp; Indoor Dining · ქართული სამზარეულო</span>
+    <h1>
+      <span>ქართული სუფრა</span>
+      <span>ბაღის <i class="em">გულში</i></span>
+    </h1>
+    <p>გიორგობისთვე — ადგილი ნელი ვახშმებისა და გრძელი საუბრებისთვის. ქართული გემო, ღვინო და მყუდრო ეზო ძველი თბილისის გულში.</p>
+    <div class="hero-btns">
+      <a href="https://javshani.com/profile/giorgobistve" target="_blank" rel="noopener" class="btn btn-primary">მაგიდის დაჯავშნა →</a>
+      <a href="#menu" class="btn btn-ghost">მენიუს ნახვა</a>
+    </div>
+    <div class="hero-meta">
+      <span>🌿 <b>ბაღი</b>&nbsp;და დარბაზი</span>
+      <span>📍 <b>ზანდუკელის 17</b>,&nbsp;თბილისი</span>
+      <span>📞 <b>599 01 07 88</b></span>
+    </div>
+  </div>
+  <a href="#highlights" class="scroll-hint" aria-label="ქვემოთ"></a>
+</header>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>ქართული სამზარეულო</span><span>ბაღი და დარბაზი</span><span>ხინკალი</span><span>ქართული ღვინო</span><span>ნელი ვახშმები</span><span>გრძელი საუბრები</span>
+    <span>ქართული სამზარეულო</span><span>ბაღი და დარბაზი</span><span>ხინკალი</span><span>ქართული ღვინო</span><span>ნელი ვახშმები</span><span>გრძელი საუბრები</span>
+  </div>
+</div>
+
+<!-- ===== HIGHLIGHTS ===== -->
+<section id="highlights">
+  <div class="sec-head reveal">
+    <span class="eyebrow">რას გთავაზობთ</span>
+    <h2>გემო, რომელიც <span class="em">ნელა</span> იშლება</h2>
+    <p>ტრადიციული ქართული სუფრა მყუდრო ეზოსა და თბილ დარბაზში, ძველი თბილისის გულში</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="card-ico">🌿</div>
+      <h3>ბაღი და დარბაზი</h3>
+      <p>მყუდრო ბაღი ღია ცის ქვეშ და თბილი დარბაზი — აირჩიე შენი განწყობა ნებისმიერ სეზონზე.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-ico">🥟</div>
+      <h3>ქართული სამზარეულო</h3>
+      <p>ხინკალი, ხაჭაპური და ტრადიციული გემოები, მომზადებული გულითა და სიყვარულით.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-ico">🍷</div>
+      <h3>ქართული ღვინო</h3>
+      <p>შერჩეული ღვინოები საქართველოს საუკეთესო მარნებიდან — სუფრის ჭეშმარიტი თანამგზავრი.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-ico">🕯️</div>
+      <h3>მყუდრო საღამოები</h3>
+      <p>ნელი ვახშმები და გრძელი საუბრები სანთლის შუქზე, აგურის კედლებს შორის.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <svg class="sprig s1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 13c0-3 2-5 5-5 0 3-2 5-5 5Zm0-4c0-3-2-5-5-5 0 3 2 5 5 5Zm0-3c0-2 1.6-4 4.2-4 0 2.6-1.6 4-4.2 4Zm0 9c0-3 2-5 5-5 0 3-2 5-5 5Zm0 4c0-3-2-5-5-5 0 3 2 5 5 5Z"/></svg>
+  <svg class="sprig s2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 13c0-3 2-5 5-5 0 3-2 5-5 5Zm0-4c0-3-2-5-5-5 0 3 2 5 5 5Zm0-3c0-2 1.6-4 4.2-4 0 2.6-1.6 4-4.2 4Zm0 9c0-3 2-5 5-5 0 3-2 5-5 5Zm0 4c0-3-2-5-5-5 0 3 2 5 5 5Z"/></svg>
+  <div class="about-wrap">
+    <div class="about-img reveal">
+      <span class="tag">🍽️ ქართული სუფრა</span>
+      <img src="photos/about_us.png" alt="ხაჭაპური, ღვინო და ქართული კერძები — გიორგობისთვე">
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">ჩვენ შესახებ</span>
+      <h2>გიორგობისთვე — სადაც სუფრა <span class="em">ნელა</span> იშლება</h2>
+      <p class="lead">გიორგობისთვე — ეს არის ადგილი, სადაც ქართული სუფრა ნელა იშლება და საუბარი დიდხანს გრძელდება.</p>
+      <p>ძველი თბილისის გულში, აგურის კედლებსა და მყუდრო ეზოში, ჩვენ ვამზადებთ ტრადიციულ ქართულ კერძებს — ხინკალს, ხაჭაპურსა და სხვა გემრიელ კერძებს, რომლებიც სუფრას ნამდვილ დღესასწაულად აქცევენ.</p>
+      <p>აქ შეგიძლია ისადილო ღია ცის ქვეშ, ბაღში, ან თბილ დარბაზში — განწყობის მიხედვით.</p>
+      <p>ჩვენი ღვინის რჩეული საქართველოს საუკეთესო მარნებიდანაა, ხოლო ყოველი ვახშამი — დაუჩქარებელი, გრძელი საუბრებისთვის შექმნილი.</p>
+      <div class="about-info">
+        <span>📍 <b>მიხეილ ზანდუკელის ქ. 17</b>, თბილისი</span>
+        <span>📞 <b>599 01 07 88</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU GALLERY (flex-wrap პლეისჰოლდერები) ===== -->
+<section class="menu-sec" id="menu" style="max-width:none">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ჩვენი მენიუ</span>
+      <h2>გემრიელი <span class="em">არჩევანი</span></h2>
+      <p>ტრადიციული ქართული კერძები — მალე აქ იხილავთ ჩვენი სამზარეულოს ნამდვილ ფოტოებს</p>
+    </div>
+    <div class="menu-grid">
+      <!-- 12 პლეისჰოლდერი — რეალური ფოტოები აქ ჩაიდება -->
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🥟</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ხინკალი #1</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🧀</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ხაჭაპური #2</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍷</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ღვინო #3</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍖</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>მწვადი #4</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🥗</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>სალათი #5</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍲</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>კერძი #6</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍆</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ბადრიჯანი #7</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🥘</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ცხელი კერძი #8</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍞</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>პური #9</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍰</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>დესერტი #10</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">🍇</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>ხილი #11</small></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ico">☕</span><span class="lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><small>სასმელი #12</small></div></div>
+    </div>
+    <p class="menu-note reveal">გსურთ სრული მენიუ? <a href="#contact">დაგვიკავშირდით</a> ან გვესტუმრეთ ადგილზე.</p>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="sec-head reveal">
+    <span class="eyebrow">შეფასებები</span>
+    <h2>რას <span class="em">ამბობენ</span> ჩვენი სტუმრები</h2>
+  </div>
+  <div class="quotes">
+    <div class="quote reveal">
+      <div class="qm">"</div>
+      <div class="stars-row">★★★★★</div>
+      <blockquote>ნამდვილი ქართული სუფრა და ულამაზესი ეზო — თბილისში ჩემი საყვარელი ადგილია ნელი ვახშმისთვის.</blockquote>
+      <div class="qa"><div class="av"></div><div><strong>ნინო გელაშვილი</strong><small>სტუმარი</small></div></div>
+    </div>
+    <div class="quote reveal">
+      <div class="qm">"</div>
+      <div class="stars-row">★★★★★</div>
+      <blockquote>ხინკალი და ღვინო სანთლის შუქზე, აგურის კედლებს შორის — ატმოსფერო უბადლოა. ნამდვილი თბილისური სითბო.</blockquote>
+      <div class="qa"><div class="av"></div><div><strong>გიორგი მაისურაძე</strong><small>სტუმარი</small></div></div>
+    </div>
+    <div class="quote reveal">
+      <div class="qm">"</div>
+      <div class="stars-row">★★★★★</div>
+      <blockquote>მომსახურება, გემო და განწყობა — ყველაფერი იდეალურია. გრძელი საუბრები აქ თავისთავად იბადება. აუცილებლად დავბრუნდები!</blockquote>
+      <div class="qa"><div class="av"></div><div><strong>მარიამ კვარაცხელია</strong><small>სტუმარი</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / RESERVE ===== -->
+<section id="contact">
+  <div class="sec-head reveal">
+    <span class="eyebrow">დაჯავშნა</span>
+    <h2>დაგვიჯავშნეთ <span class="em">მაგიდა</span></h2>
+    <p>დაჯავშნე ნებისმიერ დღეს — ნელი ვახშმისა და გრძელი საუბრებისთვის</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="reveal">
+      <a href="https://javshani.com/profile/giorgobistve" target="_blank" rel="noopener" class="btn btn-primary reserve-cta">🗓️ ონლაინ დაჯავშნა — javshani.com</a>
+      <div class="info-list">
+        <div class="info-row"><span class="ic">📍</span><span>17 მიხეილ ზანდუკელის ქ., თბილისი, 0108</span></div>
+        <div class="info-row"><span class="ic">📞</span><a href="tel:+995599010788">599 01 07 88</a></div>
+        <div class="info-row"><span class="ic">🌿</span><span>ბაღი და დარბაზი — Garden &amp; Indoor Dining</span></div>
+        <div class="info-row"><span class="ic">📷</span><a href="https://www.instagram.com/giorgobistve.restaurant/" target="_blank" rel="noopener">@giorgobistve.restaurant</a></div>
+        <div class="info-row"><span class="ic">📘</span><a href="https://www.facebook.com/p/Giorgobistve-%E1%83%92%E1%83%98%E1%83%9D%E1%83%A0%E1%83%92%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%94-61561170458209/" target="_blank" rel="noopener">Giorgobistve — Facebook</a></div>
+      </div>
+      <form onsubmit="return false">
+        <div class="field"><label>სახელი</label><input type="text" placeholder="თქვენი სახელი"></div>
+        <div class="field"><label>ტელეფონი</label><input type="tel" placeholder="+995 5XX XX XX XX"></div>
+        <div class="field"><label>შეტყობინება</label><textarea rows="3" placeholder="რამდენი სტუმარი, რომელი დღე და საათი? ბაღი თუ დარბაზი?"></textarea></div>
+        <button class="btn btn-primary" type="submit">დაჯავშნა →</button>
+      </form>
+    </div>
+    <div class="map reveal">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=17%20Mikheil%20Zandukeli%20Street%2C%20Tbilisi&z=16&output=embed"
+        title="გიორგობისთვე — რუკა"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <img class="foot-logo" src="photos/giorgobistve_logo.jpg" alt="გიორგობისთვე — Giorgobistve">
+      <p>ადგილი ნელი ვახშმებისა და გრძელი საუბრებისთვის. ქართული სამზარეულო, ღვინო და მყუდრო ეზო ძველი თბილისის გულში.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/giorgobistve.restaurant/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.86s0 3.6-.07 4.86c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.9.07s-3.63 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.86c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.14 0-3.5 0-4.74.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7C3.43 9.1 3.43 9.46 3.43 12s0 2.9.07 4.14c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.07-1.24.07-1.6.07-4.14s0-2.9-.07-4.14c-.04-.9-.19-1.38-.32-1.7a2.85 2.85 0 0 0-.68-1.06 2.85 2.85 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32C15.5 4 15.14 4 12 4Zm0 3.06A4.94 4.94 0 1 1 12 16.94 4.94 4.94 0 0 1 12 7.06Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.15-2.94a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/p/Giorgobistve-%E1%83%92%E1%83%98%E1%83%9D%E1%83%A0%E1%83%92%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%94-61561170458209/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h5>ნავიგაცია</h5>
+      <a href="#menu">მენიუ</a>
+      <a href="#about">ჩვენ შესახებ</a>
+      <a href="#reviews">შეფასებები</a>
+      <a href="https://javshani.com/profile/giorgobistve" target="_blank" rel="noopener">დაჯავშნა</a>
+    </div>
+    <div class="foot-col">
+      <h5>კონტაქტი</h5>
+      <a href="#contact">📍 ზანდუკელის ქ. 17, თბილისი</a>
+      <a href="tel:+995599010788">📞 599 01 07 88</a>
+      <a href="https://www.instagram.com/giorgobistve.restaurant/" target="_blank" rel="noopener">📷 @giorgobistve.restaurant</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 გიორგობისთვე · Giorgobistve — ყველა უფლება დაცულია · შექმნილია <span class="heart">სიყვარულითა</span> და ქართული სტუმართმოყვარეობით</div>
+</footer>
+
+<script>
+  /* ===== INTRO — ფარდის დასრულება / გამოტოვება ===== */
+  (function(){
+    const intro=document.getElementById('intro');
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function endIntro(){
+      if(!intro||intro.classList.contains('done'))return;
+      intro.classList.add('done');
+      document.documentElement.classList.remove('intro-lock');
+    }
+    if(reduce){endIntro();return;}
+    document.documentElement.classList.add('intro-lock');
+    setTimeout(endIntro,2750);                                  /* ანიმაციის დასასრული */
+    document.getElementById('introSkip').addEventListener('click',endIntro);
+    intro.addEventListener('click',endIntro);
+  })();
+
+  /* ===== NAV — scroll ფონი + ბურგერი ===== */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  /* ===== REVEAL ON SCROLL ===== */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*.07)+'s';io.observe(el)});
+
+  /* ===== HERO — მსუბუქი parallax ფოთლებზე ===== */
+  addEventListener('mousemove',e=>{
+    if(innerWidth<900)return;
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    const s=document.querySelector('.leaves');
+    if(s)s.style.transform=`translate(${x*16}px,${y*16}px)`;
+  });
+</script>
+</body>
+</html>

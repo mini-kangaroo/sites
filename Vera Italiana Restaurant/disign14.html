@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vera Italiana — ნამდვილი იტალიური სამზარეულო · ვერა, თბილისი | Dal 2021</title>
+<meta name="description" content="Vera Italiana Kitchen & Bar — ავთენტური იტალიური რესტორანი და პიცერია ვერის ისტორიულ უბანში. შეშის პიცის ღუმელი, ხელნაკეთი პასტა და იტალიური ღვინო. შეფები Enzo Neri & Niccolò Ricciardi. Dal 2021." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@500;600&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet" />
+<style>
+/* ===================================================================
+   Vera Italiana — პალიტრა (ლოგოს იტალიური წითელი/მწვანე + ღვინისფერი)
+=================================================================== */
+:root{
+  --paper:#F4ECDA; --paper-2:#EBE1CB; --ink:#1A1613; --ink-soft:#544A3E;
+  --red:#C0392B; --red-2:#A82C20; --garnet:#7E2433;
+  --green:#2E7D5B; --green-2:#256B4C; --gold:#C9A24B;
+  --blush:#E9DCC9; --line:#D8CBB2;
+  --sans:"Noto Sans Georgian",system-ui,sans-serif;
+  --serif:"Noto Serif Georgian",Georgia,serif;
+  --disp:"Bricolage Grotesque",sans-serif;
+  --it:"Playfair Display",Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.intro-lock{overflow:hidden;height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(rgba(126,36,51,.04) 1px,transparent 1px);background-size:7px 7px}
+::selection{background:var(--red);color:var(--paper)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 36px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ===================================================================
+   INTRO — ფარდის გახსნა (ღვინისფერი ხავერდი + ვინტაჟური ლოგო-ტაბლა)
+=================================================================== */
+#intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:radial-gradient(circle at 50% 45%,#2a1410,#160b09 75%);
+  animation:introHide .01s linear forwards 2.9s}
+#intro.done{display:none!important}
+@keyframes introHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+.curtain{position:absolute;top:-2%;bottom:-2%;width:51%;z-index:2;will-change:transform;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.26) 0 16px,rgba(255,255,255,.04) 16px 34px),
+    linear-gradient(180deg,#5e1a26,#7E2433 48%,#46121d);
+  box-shadow:inset 0 0 130px rgba(0,0,0,.55)}
+.curtain.left{left:0;animation:partL 2.9s cubic-bezier(.76,0,.24,1) forwards}
+.curtain.right{right:0;animation:partR 2.9s cubic-bezier(.76,0,.24,1) forwards}
+.curtain.left::after,.curtain.right::after{content:"";position:absolute;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold),#9c7b2f);
+  box-shadow:0 0 24px var(--gold),0 0 60px rgba(201,162,75,.5)}
+.curtain.left::after{right:0}.curtain.right::after{left:0}
+@keyframes partL{0%,50%{transform:translateX(0)}100%{transform:translateX(-101%)}}
+@keyframes partR{0%,50%{transform:translateX(0)}100%{transform:translateX(101%)}}
+.intro-card{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:18px;
+  animation:logoReveal 2.9s ease forwards}
+.intro-logo{width:min(64vw,360px);border-radius:8px;border:2px solid var(--gold);
+  box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px rgba(201,162,75,.25)}
+.intro-tagline{font-family:var(--it);font-style:italic;font-size:1.1rem;color:var(--gold);
+  letter-spacing:.5px;text-align:center}
+.intro-skip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:6;
+  color:rgba(244,236,218,.55);font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;animation:skipFade 1s ease 1.3s both}
+@keyframes skipFade{from{opacity:0}to{opacity:1}}
+@keyframes logoReveal{
+  0%{opacity:0;transform:scale(.86) translateY(14px);filter:blur(10px)}
+  16%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+  50%{opacity:1;transform:scale(1.012)}
+  64%{opacity:0;transform:scale(1.1);filter:blur(5px)}
+  100%{opacity:0}
+}
+
+/* ===================================================================
+   NAV
+=================================================================== */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s}
+nav.scrolled{background:rgba(244,236,218,.9);backdrop-filter:blur(12px);
+  box-shadow:0 2px 0 rgba(26,22,19,.08),0 10px 30px rgba(26,22,19,.08)}
+.nav-in{max-width:1280px;margin:0 auto;padding:22px 36px;display:flex;align-items:center;justify-content:space-between;transition:.35s}
+nav.scrolled .nav-in{padding-top:14px;padding-bottom:14px}
+.brand{font-family:var(--disp);font-weight:800;font-size:1.4rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand-logo{height:54px;width:200px;max-width:56vw;object-fit:cover;object-position:center;border-radius:8px;box-shadow:0 6px 16px rgba(26,22,19,.22)}
+@media(max-width:560px){.brand-logo{width:150px;height:40px}}
+.nav-links{display:flex;gap:30px;font-size:.92rem;font-weight:600;align-items:center}
+.nav-links a{position:relative}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--red);transition:.3s}
+.nav-links a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{padding:11px 22px;background:var(--ink);color:var(--paper);border-radius:40px;font-weight:700;font-size:.9rem;transition:.3s}
+.nav-cta:hover{background:var(--red)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+.burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+
+/* ===================================================================
+   HERO — რედაქციული, გიგანტური ტიპოგრაფია
+=================================================================== */
+.hero{position:relative;padding:148px 0 80px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);
+  display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:30px;height:2px;background:var(--green)}
+.hero-meta{font-size:.92rem;color:var(--ink-soft);max-width:34ch;text-align:right;font-weight:500}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(3.2rem,11.5vw,9rem);line-height:.9;
+  letter-spacing:-.03em;margin:22px 0 0}
+.hero h1 .ser{font-family:var(--it);font-weight:600;font-style:italic;color:var(--red);font-size:.82em;letter-spacing:-.01em}
+.hero h1 .out{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(30px);animation:rise .9s forwards}
+.hero h1 span:nth-child(1){animation-delay:1.9s}
+.hero h1 span:nth-child(2){animation-delay:2.05s}
+.hero-top .eyebrow,.hero-top .hero-meta{opacity:0;transform:translateY(20px);animation:rise .8s 1.7s forwards}
+.hero-band{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;margin-top:44px;align-items:stretch}
+.hero-img{position:relative;height:400px;border-radius:14px;overflow:hidden;border:2px solid var(--ink);
+  background:#ddd center/cover no-repeat;box-shadow:0 30px 70px rgba(26,22,19,.26);
+  opacity:0;transform:translateY(30px);animation:rise 1s 2.2s forwards}
+.hero-img::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(26,22,19,.55))}
+.hero-img .cap{position:absolute;bottom:20px;left:24px;z-index:2;color:var(--paper);font-family:var(--disp);font-weight:700;font-size:1.25rem}
+.hero-img .badge{position:absolute;top:18px;right:18px;z-index:2;background:var(--paper);color:var(--garnet);
+  font-family:var(--it);font-style:italic;font-weight:700;font-size:.92rem;padding:6px 14px;border-radius:30px;
+  border:2px solid var(--ink)}
+.hero-side{display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  opacity:0;transform:translateY(30px);animation:rise 1s 2.35s forwards}
+.hero-side .blurb{font-size:1.06rem;color:var(--ink-soft)}
+.hero-side .cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:40px;font-weight:700;font-size:.96rem;transition:.3s;display:inline-flex;gap:9px;align-items:center;cursor:pointer;border:none;font-family:var(--sans)}
+.btn-primary{background:var(--red);color:var(--paper)}
+.btn-primary:hover{background:var(--red-2);transform:translateY(-3px);box-shadow:0 16px 34px rgba(192,57,43,.35)}
+.btn-ghost{border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:880px){.hero-band{grid-template-columns:1fr}.hero-meta{text-align:left}}
+
+/* ===================================================================
+   KINETIC MARQUEE
+=================================================================== */
+.kin{margin:0;border-block:2px solid var(--ink);overflow:hidden;padding:16px 0;background:var(--ink);color:var(--paper)}
+.kin .row{display:flex;white-space:nowrap;animation:scroll 24s linear infinite;font-family:var(--disp);font-weight:700;font-size:1.7rem;letter-spacing:-.01em}
+.kin .row span{display:inline-flex;gap:40px;padding-right:40px;align-items:center}
+.kin .row b{color:var(--red-2);-webkit-text-stroke:1px var(--paper)}
+.kin .row i{color:var(--green);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ===================================================================
+   SECTIONS — საერთო
+=================================================================== */
+section.block{padding:110px 0}
+.head{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.head .idx{font-family:var(--disp);font-weight:800;font-size:3rem;color:var(--red);line-height:1}
+.head h2{font-family:var(--disp);font-weight:700;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.02em}
+.head h2 .it{font-family:var(--it);font-style:italic;color:var(--garnet);font-weight:600}
+.head p{grid-column:2;color:var(--ink-soft);margin-top:8px;max-width:54ch}
+.reveal{opacity:0;transform:translateY(30px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* highlights — offset cards (zigzag) */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc-card{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:30px;transition:.3s}
+.svc-card:nth-child(odd){transform:translateY(-16px)}
+.svc-card:nth-child(even){transform:translateY(16px)}
+.svc-card:hover{background:var(--ink);color:var(--paper);transform:translateY(-22px)}
+.svc-card:nth-child(even):hover{transform:translateY(10px)}
+.svc-card:hover .no,.svc-card:hover h3{color:var(--paper)}
+.svc-card:hover p{color:var(--blush)}
+.svc-card .no{font-family:var(--disp);font-weight:800;font-size:1.7rem;margin-bottom:16px}
+.svc-card h3{font-family:var(--disp);font-weight:700;font-size:1.32rem;margin-bottom:10px;letter-spacing:-.01em}
+.svc-card h3 small{display:block;font-family:var(--it);font-style:italic;font-size:.8rem;color:var(--green);font-weight:600;margin-top:3px}
+.svc-card:hover h3 small{color:var(--gold)}
+.svc-card p{color:var(--ink-soft);font-size:.95rem;transition:.3s}
+@media(max-width:1040px){.svc{grid-template-columns:1fr 1fr}.svc-card:nth-child(n){transform:none}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* about — overlap split (ფოტო + ტექსტი) */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center}
+.split-visual{position:relative;height:560px;border-radius:16px;overflow:hidden;z-index:1;border:2px solid var(--ink);
+  background:#ddd center/cover no-repeat;box-shadow:0 36px 80px rgba(26,22,19,.3)}
+.split-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,22,19,.5))}
+.split-visual .vlabel{position:absolute;bottom:22px;left:24px;z-index:2;color:var(--paper)}
+.split-visual .vlabel b{font-family:var(--disp);font-size:1.2rem;display:block}
+.split-visual .vlabel span{font-size:.86rem;opacity:.85}
+.split-text{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:50px;margin-left:-54px;z-index:2;position:relative}
+.split-text .eyebrow{margin-bottom:14px}
+.split-text h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,4vw,2.9rem);line-height:1.05;margin-bottom:18px;letter-spacing:-.02em}
+.split-text h2 .it{font-family:var(--it);font-style:italic;color:var(--garnet);font-weight:600}
+.split-text p{color:var(--ink-soft);margin-bottom:16px}
+.ticks{list-style:none;display:grid;gap:13px;margin-top:22px}
+.ticks li{display:flex;gap:13px;align-items:flex-start;font-weight:600}
+.ticks .t{flex:none;width:26px;height:26px;border-radius:6px;background:var(--green);color:var(--paper);display:grid;place-items:center;font-size:.8rem}
+@media(max-width:880px){.split{grid-template-columns:1fr}.split-text{margin-left:0;margin-top:-44px}.split-visual{height:400px}}
+
+/* stats band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.stat{padding:44px 26px;border-right:2px solid var(--ink);text-align:center}
+.stat:last-child{border-right:none}
+.stat .n{font-family:var(--disp);font-weight:800;font-size:3rem;color:var(--red);line-height:1;letter-spacing:-.02em}
+.stat .l{color:var(--ink-soft);font-size:.88rem;margin-top:8px;font-weight:600}
+@media(max-width:880px){.band{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:none}.stat:nth-child(1),.stat:nth-child(2){border-bottom:2px solid var(--ink)}}
+
+/* menu gallery — flex-wrap პლეისჰოლდერები (რედაქციული ბორდერ-სტილი) */
+.menu-grid{display:flex;flex-wrap:wrap;gap:18px}
+.ph-card{flex:1 1 calc(25% - 18px);min-width:212px;border:2px solid var(--ink);border-radius:14px;
+  overflow:hidden;background:var(--paper);transition:.3s}
+.ph-card:hover{background:var(--ink);transform:translateY(-6px);box-shadow:0 18px 40px rgba(26,22,19,.2)}
+.ph-thumb{height:140px;display:grid;place-items:center;gap:6px;border-bottom:2px solid var(--ink);
+  background:
+    radial-gradient(circle at 50% 40%,rgba(192,57,43,.1),transparent 60%),
+    repeating-linear-gradient(45deg,rgba(46,125,91,.07) 0 12px,transparent 12px 24px),var(--paper-2)}
+.ph-card:hover .ph-thumb{border-color:var(--paper)}
+.ph-ico{font-size:2.1rem}
+.ph-lens{font-size:1rem;opacity:.5}
+.ph-body{padding:13px 15px;text-align:center}
+.ph-cap{font-family:var(--disp);font-weight:700;font-size:.9rem;color:var(--ink);line-height:1.25}
+.ph-dish{font-family:var(--it);font-style:italic;font-size:.84rem;color:var(--garnet);font-weight:600;margin-top:3px}
+.ph-card:hover .ph-cap{color:var(--paper)}
+.ph-card:hover .ph-dish{color:var(--gold)}
+.menu-note{text-align:center;margin-top:34px;color:var(--ink-soft)}
+.menu-note a{color:var(--red);font-weight:700;border-bottom:2px solid var(--red)}
+@media(max-width:560px){.ph-card{flex:1 1 calc(50% - 18px);min-width:0}}
+
+/* pull quote */
+.quote{max-width:960px;margin:0 auto;text-align:center}
+.quote .qm{font-family:var(--it);font-style:italic;font-size:4rem;color:var(--red);line-height:.5;opacity:.6}
+.quote p{font-family:var(--disp);font-weight:700;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.18;letter-spacing:-.02em;margin-top:18px}
+.quote p .hl{color:var(--red)}
+.quote .who{margin-top:24px;font-weight:700;font-family:var(--disp);font-size:1.05rem}
+.quote .role{color:var(--ink-soft);font-size:.9rem}
+
+/* reservation CTA band */
+.reserve{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:20px;
+  background:linear-gradient(150deg,var(--garnet),#5e1a26 60%,var(--ink));color:var(--paper);
+  padding:54px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.reserve::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 20%,rgba(201,162,75,.3),transparent 55%)}
+.reserve .rt{position:relative;z-index:2;max-width:30ch}
+.reserve h2{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.02em;margin-bottom:10px}
+.reserve h2 .it{font-family:var(--it);font-style:italic;color:var(--gold);font-weight:600}
+.reserve p{color:var(--blush)}
+.reserve .ra{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.reserve .btn-light{background:var(--paper);color:var(--garnet)}
+.reserve .btn-light:hover{background:#fff;transform:translateY(-3px)}
+.reserve .phone{font-family:var(--disp);font-weight:800;font-size:1.7rem;color:var(--gold)}
+.reserve .phone:hover{color:var(--paper)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border-radius:20px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact h2{font-family:var(--disp);font-weight:700;font-size:2.3rem;margin-bottom:12px;letter-spacing:-.02em}
+.contact h2 .it{font-family:var(--it);font-style:italic;color:var(--gold);font-weight:600}
+.contact > div > p{color:var(--blush);margin-bottom:24px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:7px;color:var(--blush);letter-spacing:.04em;text-transform:uppercase}
+.field input,.field textarea{width:100%;padding:14px 16px;border:1.5px solid rgba(233,220,201,.25);border-radius:10px;font:inherit;background:rgba(244,236,218,.06);color:var(--paper);transition:.25s;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(233,220,201,.5)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.3)}
+.info-row{display:flex;gap:13px;align-items:center;margin-bottom:16px;font-weight:600}
+.info-row a:hover{color:var(--gold)}
+.info-row .ic{width:44px;height:44px;flex:none;border-radius:10px;background:rgba(244,236,218,.08);display:grid;place-items:center;color:var(--gold);font-size:1.05rem}
+.map{margin-top:10px;height:220px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(233,220,201,.2)}
+.map iframe{width:100%;height:100%;border:0;display:block;filter:saturate(1.05)}
+@media(max-width:880px){.contact{grid-template-columns:1fr;padding:38px;gap:30px}.reserve{padding:38px}}
+
+/* footer */
+footer{padding:56px 0 40px;margin-top:110px;border-top:2px solid var(--ink)}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:22px}
+.foot-logo{width:200px;border:2px solid var(--ink);border-radius:10px}
+.foot-mid{display:flex;gap:22px;font-weight:600;flex-wrap:wrap}
+.foot-mid a:hover{color:var(--red)}
+.foot .socials{display:flex;gap:10px}
+.foot .socials a{width:42px;height:42px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;transition:.3s}
+.foot .socials a:hover{background:var(--ink);transform:translateY(-3px)}
+.foot .socials svg{width:19px;height:19px;fill:var(--ink)}
+.foot .socials a:hover svg{fill:var(--paper)}
+.foot-c{width:100%;text-align:center;color:var(--ink-soft);font-size:.88rem;margin-top:26px;
+  border-top:1px solid var(--line);padding-top:22px}
+.foot-c .heart{color:var(--red)}
+
+@media(max-width:880px){
+  .burger{display:flex;z-index:60}
+  .nav-links{position:fixed;inset:0 0 0 auto;width:min(78vw,310px);flex-direction:column;justify-content:center;
+    background:var(--paper);border-left:2px solid var(--ink);box-shadow:-12px 0 40px rgba(26,22,19,.18);
+    transform:translateX(100%);transition:.4s;gap:1.8rem;padding:2rem;font-size:1.05rem}
+  .nav-links.open{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 span,.hero-top .eyebrow,.hero-top .hero-meta,.hero-img,.hero-side{opacity:1;transform:none}
+  #intro{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="intro-card">
+    <img class="intro-logo" src="photos/vera_italiana_logo.jpg" alt="Vera Italiana — Kitchen & Bar" />
+    <span class="intro-tagline">La Vera Cucina Italiana · Dal 2021</span>
+  </div>
+  <span class="intro-skip" id="introSkip">გამოტოვება</span>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Vera Italiana"><img class="brand-logo" src="photos/vera_italiana_logo.jpg" alt="Vera Italiana — Kitchen & Bar" /></a>
+    <div class="nav-links" id="navlinks">
+      <a href="#menu">მენიუ</a>
+      <a href="#about">ჩვენ შესახებ</a>
+      <a href="#reviews">შეფასებები</a>
+      <a href="#contact">კონტაქტი</a>
+      <a class="nav-cta" href="#reserve">დაჯავშნა</a>
+    </div>
+    <button class="burger" id="burger" aria-label="მენიუ"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="eyebrow">Authentic Italian · ვერა, თბილისი</span>
+      <p class="hero-meta">ნამდვილი იტალიური სამზარეულო და პიცერია — შემოტანილი იტალიური პროდუქტით, შეშის ცეცხლზე.</p>
+    </div>
+    <h1><span>LA VERA</span><br><span>CUCINA <i class="ser">italiana</i></span></h1>
+    <div class="hero-band">
+      <div class="hero-img" style="background-image:url('photos/background.jpg')">
+        <span class="badge">Dal 2021</span>
+        <span class="cap">ღია ცის ქვეშ &amp; დარბაზში →</span>
+      </div>
+      <div class="hero-side">
+        <p class="blurb">შეშის ღუმელის პიცა, ყოველდღე ხელით გაკეთებული პასტა და იტალიური ღვინო — ვერის ისტორიულ უბანში, შეფების Enzo Neri-სა და Niccolò Ricciardi-ს ხელით.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#reserve">მაგიდის დაჯავშნა →</a>
+          <a class="btn btn-ghost" href="#menu">მენიუ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MARQUEE ===== -->
+<div class="kin">
+  <div class="row">
+    <span>PIZZA AL FORNO <b>✦</b> PASTA FRESCA <i>✦</i> VINO ITALIANO <b>✦</b> DAL 2021 <i>✦</i> LA VERA CUCINA <b>✦</b></span>
+    <span>PIZZA AL FORNO <b>✦</b> PASTA FRESCA <i>✦</i> VINO ITALIANO <b>✦</b> DAL 2021 <i>✦</i> LA VERA CUCINA <b>✦</b></span>
+  </div>
+</div>
+
+<!-- ===== 01 HIGHLIGHTS ===== -->
+<section class="block" id="highlights">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="idx">01</div>
+      <h2>ნამდვილი <span class="it">იტალია</span> თბილისში</h2>
+      <p>შეშის ღუმელი, ხელნაკეთი პასტა და იტალიური ღვინო — ისე, როგორც იტალიაში.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-card reveal"><div class="no">🔥</div><h3>შეშის ღუმელი<small>Forno a legna</small></h3><p>ნამდვილი იტალიური შეშის ღუმელი პირდაპირ შესასვლელთან — პიცა, გამომცხვარი ცოცხალ ცეცხლზე.</p></div>
+      <div class="svc-card reveal"><div class="no">🍝</div><h3>ხელნაკეთი პასტა<small>Pasta fresca</small></h3><p>ყოველდღე ხელით დამზადებული პასტა — Tagliatelle al ragù, Bucatini alla Carbonara.</p></div>
+      <div class="svc-card reveal"><div class="no">🍷</div><h3>იტალიური ღვინო<small>Vino italiano</small></h3><p>შერჩეული იტალიური ღვინოები — Chianti Classico, Pinot Grigio და სხვა.</p></div>
+      <div class="svc-card reveal"><div class="no">🌿</div><h3>ბაღი &amp; დარბაზი<small>Outdoor &amp; indoor</small></h3><p>ისადილე ღია ცის ქვეშ ბაღში ან მყუდრო დარბაზში — ვერის ისტორიულ უბანში.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 ABOUT (overlap split) ===== -->
+<section class="block" id="about" style="padding-top:0">
+  <div class="wrap split">
+    <div class="split-visual reveal" style="background-image:url('photos/about_us.png')">
+      <div class="vlabel"><b>Enzo Neri &amp; Niccolò Ricciardi</b><span>შეფ-მფლობელები · Vera Italiana</span></div>
+    </div>
+    <div class="split-text reveal">
+      <span class="eyebrow">ჩვენ შესახებ</span>
+      <h2>Benvenuti — <span class="it">ნამდვილი</span> იტალია ვერაზე</h2>
+      <p>Vera Italiana Kitchen &amp; Bar — ავთენტური იტალიური რესტორანი და პიცერია თბილისის ისტორიულ ვერის უბანში. რესტორანს ხელმძღვანელობენ იტალიელი შეფი Enzo Neri და Niccolò Ricciardi.</p>
+      <p>ჩვენ ქალაქს ვუზიარებთ ნამდვილ იტალიურ კულინარიულ ტრადიციებსა და შემოტანილ იტალიურ პროდუქტს — ისე, როგორც ნამდვილ იტალიაში.</p>
+      <ul class="ticks">
+        <li><span class="t">✓</span>იტალიელი შეფი &amp; ნამდვილი რეცეპტები</li>
+        <li><span class="t">✓</span>შემოტანილი იტალიური პროდუქტი</li>
+        <li><span class="t">✓</span>შეშის პიცის ღუმელი შესასვლელთან</li>
+        <li><span class="t">✓</span>English &amp; Italiano</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS BAND ===== -->
+<section class="block" style="padding-top:0">
+  <div class="wrap"><div class="band reveal">
+    <div class="stat"><div class="n">2021</div><div class="l">Dal — დაარსდა</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">შეფ-მფლობელი</div></div>
+    <div class="stat"><div class="n">100%</div><div class="l">ნამდვილი იტალიური</div></div>
+    <div class="stat"><div class="n">7.3K</div><div class="l">გამომწერი Instagram-ზე</div></div>
+  </div></div>
+</section>
+
+<!-- ===== MENU GALLERY (flex-wrap პლეისჰოლდერები) ===== -->
+<section class="block" id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="idx">02</div>
+      <h2>Il <span class="it">Menu</span> — ჩვენი კერძები</h2>
+      <p>ხელნაკეთი პასტა, შეშის პიცა და იტალიური კლასიკა — მალე აქ იხილავთ ჩვენი სამზარეულოს ნამდვილ ფოტოებს.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍕</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Pizza Margherita</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍝</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Bucatini alla Carbonara</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🦆</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Tagliatelle al ragù</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍅</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Pacchero ai 3 pomodori</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🧀</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Caprese Sbagliata</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🥩</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Prosciutto &amp; crudo</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍚</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Risotto</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍲</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Lasagne</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍰</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Tiramisù</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍮</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Zuppa Inglese</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🍷</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Chianti Classico</div></div></div>
+      <div class="ph-card reveal"><div class="ph-thumb"><span class="ph-ico">🥂</span><span class="ph-lens">📷</span></div><div class="ph-body"><div class="ph-cap">აქ შეიძლება იყოს თქვენი ფოტო</div><div class="ph-dish">Pinot Grigio</div></div></div>
+    </div>
+    <p class="menu-note reveal">გსურს მთლიანი მენიუ? <a href="https://veraitaliana.ge" target="_blank" rel="noopener">veraitaliana.ge</a> ან მოგვწერე — Glovo-თი მიწოდებაც ხელმისაწვდომია.</p>
+  </div>
+</section>
+
+<!-- ===== REVIEWS (pull quote) ===== -->
+<section class="block" id="reviews" style="padding-top:0">
+  <div class="wrap quote reveal">
+    <div class="qm">"</div>
+    <p>„ნამდვილი იტალია თბილისში — პასტა და პიცა შეშის ღუმელიდან, <span class="hl">ზუსტად ისე, როგორც რომში.</span> ვერ მოვწყდი ღვინოსა და ატმოსფეროს.“</p>
+    <div class="who">ანა ბერიძე</div>
+    <div class="role">სტუმარი</div>
+  </div>
+</section>
+
+<!-- ===== RESERVE CTA ===== -->
+<section class="block" id="reserve" style="padding-top:0">
+  <div class="wrap"><div class="reserve reveal">
+    <div class="rt">
+      <h2>Prenota <span class="it">un tavolo</span></h2>
+      <p>დაჯავშნე მაგიდა ღია ცის ქვეშ ან დარბაზში — ყოველდღე 14:30–23:00.</p>
+    </div>
+    <div class="ra">
+      <a href="tel:+995551023682" class="phone">📞 +995 551 02 36 82</a>
+      <a href="https://glovoapp.com/en/ge/tbilisi/stores/vera-italiana-tbi" target="_blank" rel="noopener" class="btn btn-light">🛵 შეკვეთა Glovo-თი →</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="block" id="contact" style="padding-top:0">
+  <div class="wrap"><div class="contact reveal">
+    <div>
+      <h2>მოგვწერე ან <span class="it">გვესტუმრე</span></h2>
+      <p>ვერის ისტორიული უბანი, კობა გოგებაშვილის 49 — ღია ცის ქვეშ და დარბაზში.</p>
+      <div class="info-row"><span class="ic">⌖</span><span>49 იაკობ გოგებაშვილის ქ., თბილისი, 0179</span></div>
+      <div class="info-row"><span class="ic">✆</span><a href="tel:+995551023682">+995 551 02 36 82</a></div>
+      <div class="info-row"><span class="ic">✉</span><a href="mailto:enzo@enzoneri.com">enzo@enzoneri.com</a></div>
+      <div class="info-row"><span class="ic">🌐</span><a href="https://veraitaliana.ge" target="_blank" rel="noopener">veraitaliana.ge</a></div>
+      <div class="info-row"><span class="ic">🕒</span><span>ყოველდღე 14:30 – 23:00 · English &amp; Italiano</span></div>
+      <div class="map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=49%20Iakob%20Gogebashvili%20Street%2C%20Tbilisi&z=16&output=embed"
+          title="Vera Italiana — რუკა"></iframe>
+      </div>
+    </div>
+    <form onsubmit="return false">
+      <div class="field"><label>სახელი</label><input placeholder="თქვენი სახელი" /></div>
+      <div class="field"><label>ტელეფონი</label><input type="tel" placeholder="+995 5XX XX XX XX" /></div>
+      <div class="field"><label>შეტყობინება</label><textarea rows="4" placeholder="რამდენი სტუმარი, რომელი დღე და საათი? ბაღი თუ დარბაზი?"></textarea></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center">გაგზავნა →</button>
+    </form>
+  </div></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer><div class="wrap">
+  <div class="foot">
+    <img class="foot-logo" src="photos/vera_italiana_logo.jpg" alt="Vera Italiana — Kitchen & Bar" />
+    <div class="foot-mid">
+      <a href="#menu">მენიუ</a>
+      <a href="#about">ჩვენ შესახებ</a>
+      <a href="#reserve">დაჯავშნა</a>
+      <a href="https://veraitaliana.ge" target="_blank" rel="noopener">veraitaliana.ge</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.instagram.com/veraitaliana.ge" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.86s0 3.6-.07 4.86c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.9.07s-3.63 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.86c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.14 0-3.5 0-4.74.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7C3.43 9.1 3.43 9.46 3.43 12s0 2.9.07 4.14c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.07-1.24.07-1.6.07-4.14s0-2.9-.07-4.14c-.04-.9-.19-1.38-.32-1.7a2.85 2.85 0 0 0-.68-1.06 2.85 2.85 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32C15.5 4 15.14 4 12 4Zm0 3.06A4.94 4.94 0 1 1 12 16.94 4.94 4.94 0 0 1 12 7.06Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.15-2.94a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/veraitaliana.ge/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="foot-c">© 2026 Vera Italiana Kitchen &amp; Bar · Dal 2021 — ყველა უფლება დაცულია · შექმნილია <span class="heart">სიყვარულითა</span> და იტალიური ვნებით</div>
+</div></footer>
+
+<script>
+  /* ===== INTRO — ფარდის დასრულება / გამოტოვება ===== */
+  (function(){
+    const intro=document.getElementById('intro');
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function endIntro(){
+      if(!intro||intro.classList.contains('done'))return;
+      intro.classList.add('done');
+      document.documentElement.classList.remove('intro-lock');
+    }
+    if(reduce){endIntro();return;}
+    document.documentElement.classList.add('intro-lock');
+    setTimeout(endIntro,2950);
+    document.getElementById('introSkip').addEventListener('click',endIntro);
+    intro.addEventListener('click',endIntro);
+  })();
+
+  /* ===== NAV — scroll ფონი + ბურგერი ===== */
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  const burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+  burger.onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  /* ===== REVEAL ON SCROLL ===== */
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.13});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+</script>
+</body>
+</html>
